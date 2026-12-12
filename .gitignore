@@ -1,0 +1,30 @@
+# Local configuration and credentials
+.env*
+!.env.example
+*.pem
+*.key
+secrets/
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+
+# Private inputs, generated datasets and model outputs
+private/
+uploads/
+data/raw/
+data/generated/
+data/real/
+data/eval_private/
+checkpoints/
+runs/
+*.safetensors
+*.pt
+*.onnx
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.zip

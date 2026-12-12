@@ -1,0 +1,6 @@
+# Experiment log
+
+2026-12-12 · Understand — Planning only. No runs, GPU usage measurements or metrics to report. Browser feasibility, OCR comparison and physical recapture evaluation are planned only. No consented records available. Add the untouched baseline before any training pilot. Link each run to its repository scorer output.
+
+| Run ID | Data version and split | Base model and revision | Settings and hardware | GPU hours | Metrics and report | Commit |
+|---|---|---|---|---|---|---|

@@ -1,0 +1,23 @@
+# Decision log
+
+## 2026-12-12 · Understand · Proposed for approval
+
+| Choice | Alternatives considered | Reason |
+|---|---|---|
+| Freeze schema and claim truth before rendering | Label pages manually or generate examples with an LLM | Reproducible labels and deliberate discrepancies can be audited independently |
+| Split by template family and keep clean and altered pairs together | Random page split | Avoid leakage through layout, patient facts and photo variants |
+| Use explicit references and a confirmed checklist | Universal insurer checklist | Missing papers need a defensible evidence source |
+| Try Qwen3.5-0.8B first and retain a smaller LFM option | OCR-only pipeline or larger primary model | Direct structured output is the target. Free GPU fit remains untested. See [sources](PLAN.md#platform-and-model-selection) |
+| Compare to the untouched parent and a larger reference separately | Compare only to the parent | Improvement after tuning and competitiveness are different claims |
+| Decide on validation, reserve test for release | Select checkpoints on test results | Keep an independent estimate and avoid tuning on test templates |
+| Time full updates on Kaggle before committing the training window | Start a full run immediately or silently substitute LoRA | Bound quota risk and preserve the stated experiment |
+| Live browser processing on a free static host | Cached predictions or a local-only release | The entrant requires fresh uploads to work at the public URL. Browser execution avoids sending documents to an inference service |
+
+## 2026-12-12 · Understand · Revision
+
+- Use the project-defined stages in [the calendar](PLAN.md#work-calendar) instead of waiting for official intermediate labels. The entrant authorised this choice.
+- Count the confirmed workshop date as day 1. Target 10 January 2027 instead of relying on an unverified final-hour cutoff on 12 January.
+- Separate model selection from browser feasibility. A validated OCR parser can process new inputs if the VLM cannot run on a device. Disclose which engine ran and score each separately.
+- Use synthetic held-out layouts and physical recaptures where feasible. No consented data is available. Public examples inform schema research only until rights and suitability are established.
+
+Approval, exact checklist, device budgets, equivalence margin and portal cutoff remain open.
