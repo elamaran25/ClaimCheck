@@ -20,4 +20,10 @@
 - Separate model selection from browser feasibility. A validated OCR parser can process new inputs if the VLM cannot run on a device. Disclose which engine ran and score each separately.
 - Use synthetic held-out layouts and physical recaptures where feasible. No consented data is available. Public examples inform schema research only until rights and suitability are established.
 
-Approval, exact checklist, device budgets, equivalence margin and portal cutoff remain open.
+Workflow approved. Exact checklist, device budgets, equivalence margin and portal cutoff remain open.
+
+## 2026-12-12 · Design · Repository and contracts
+
+- Initialise main and track origin after verifying no remote heads. Use narrow staging and reviewed pushes instead of automatic staging to minimise accidental inclusion of sensitive inputs.
+- Generate both schemas from strict Pydantic models instead of maintaining parallel definitions. Test generated files against imports to catch drift.
+- Keep source IDs outside model outputs and reject duplicate page locations. Preserve contradictory printed facts for deterministic comparison instead of rejecting the claim at ingestion.

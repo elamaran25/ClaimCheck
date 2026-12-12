@@ -1,6 +1,6 @@
 # ClaimCheck Dry Run · 30-day plan
 
-**Status** — Workflow approved 12 December 2026. Understand complete. Design next. Workshop on 12 December 2026 confirmed by the entrant. Screenshots specify one month from the workshop, so the expected deadline is 12 January 2027. Exact portal cutoff and timezone remain unverified. Count the workshop as day 1 and target submission on 10 January 2027, using IST for planning.
+**Status** — Workflow approved 12 December 2026. Understand complete. Design in progress. Day 2 [contracts](contracts.md) implemented and tested early. Day 3 baseline protocol and browser probe remain open. Workshop on 12 December 2026 confirmed by the entrant. Screenshots specify one month from the workshop, so the expected deadline is 12 January 2027. Exact portal cutoff and timezone remain unverified. Count the workshop as day 1 and target submission on 10 January 2027, using IST for planning.
 
 **Project lifecycle** — Understand → Design → Generate → Evaluate → Train → Build → Deploy → Automate. The entrant authorised these engineering stages. The screenshots confirm the endpoints and stage count only. Link each stage to the task, decision, artefact and verification in the Evidence Pack.
 

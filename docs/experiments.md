@@ -4,3 +4,5 @@
 
 | Run ID | Data version and split | Base model and revision | Settings and hardware | GPU hours | Metrics and report | Commit |
 |---|---|---|---|---|---|---|
+
+2026-12-12 · Design — Contract unit tests only. No dataset, training, inference, GPU run or benchmark metrics. See [evidence](evidence.md).
