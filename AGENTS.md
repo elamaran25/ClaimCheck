@@ -41,4 +41,6 @@ Do not invent a chat ID or model name. Ask if you cannot see it.
 `app/` `ml/` `data/` (generators; large outputs ignored by git) `tests/` `docs/`
 
 ## Commands
-Add install, test, lint and run commands here once they exist.
+- Install contract dependencies in an isolated environment with `python -m pip install -r requirements.txt`.
+- Regenerate schemas with `python -m ml.contracts`.
+- Test with `python -m unittest discover -s tests -v`.

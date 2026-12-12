@@ -6,6 +6,8 @@ The application is under development. It cannot submit claims or predict approva
 
 ## Project records
 
+- [Page and claim contracts](docs/contracts.md)
+
 - [Roadmap and acceptance gates](docs/PLAN.md)
 - [Codex Evidence Pack](docs/evidence.md)
 - [Engineering decisions](docs/decisions.md)

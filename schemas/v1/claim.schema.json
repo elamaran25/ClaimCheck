@@ -1,0 +1,1324 @@
+{
+  "$defs": {
+    "Absent": {
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "const": "absent",
+          "title": "State",
+          "type": "string"
+        },
+        "raw": {
+          "title": "Raw",
+          "type": "null"
+        },
+        "value": {
+          "title": "Value",
+          "type": "null"
+        }
+      },
+      "required": [
+        "state",
+        "raw",
+        "value"
+      ],
+      "title": "Absent",
+      "type": "object"
+    },
+    "Bill": {
+      "additionalProperties": false,
+      "properties": {
+        "patient_name": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadText",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadText"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Patient Name"
+        },
+        "encounter_id": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadText",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadText"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Encounter Id"
+        },
+        "hospital": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadText",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadText"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Hospital"
+        },
+        "continuation": {
+          "enum": [
+            "first",
+            "continued",
+            "unknown"
+          ],
+          "title": "Continuation",
+          "type": "string"
+        },
+        "type": {
+          "const": "bill",
+          "title": "Type",
+          "type": "string"
+        },
+        "invoice_id": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadText",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadText"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Invoice Id"
+        },
+        "invoice_date": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadDate",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadDate"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Invoice Date"
+        },
+        "service_start": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadDate",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadDate"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Service Start"
+        },
+        "service_end": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadDate",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadDate"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Service End"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/Item"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "subtotal": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadMoney",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadMoney"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Subtotal"
+        },
+        "discount": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadMoney",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadMoney"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Discount"
+        },
+        "tax": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadMoney",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadMoney"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Tax"
+        },
+        "total": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadMoney",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadMoney"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Total"
+        }
+      },
+      "required": [
+        "patient_name",
+        "encounter_id",
+        "hospital",
+        "continuation",
+        "type",
+        "invoice_id",
+        "invoice_date",
+        "service_start",
+        "service_end",
+        "items",
+        "subtotal",
+        "discount",
+        "tax",
+        "total"
+      ],
+      "title": "Bill",
+      "type": "object"
+    },
+    "Discharge": {
+      "additionalProperties": false,
+      "properties": {
+        "patient_name": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadText",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadText"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Patient Name"
+        },
+        "encounter_id": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadText",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadText"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Encounter Id"
+        },
+        "hospital": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadText",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadText"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Hospital"
+        },
+        "continuation": {
+          "enum": [
+            "first",
+            "continued",
+            "unknown"
+          ],
+          "title": "Continuation",
+          "type": "string"
+        },
+        "type": {
+          "const": "discharge_summary",
+          "title": "Type",
+          "type": "string"
+        },
+        "admitted_on": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadDate",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadDate"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Admitted On"
+        },
+        "discharged_on": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadDate",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadDate"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Discharged On"
+        },
+        "references": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "absent": "#/$defs/Absent",
+                "ambiguous": "#/$defs/Uncertain",
+                "conflicting": "#/$defs/Uncertain",
+                "read": "#/$defs/ReadText",
+                "unreadable": "#/$defs/Uncertain"
+              },
+              "propertyName": "state"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ReadText"
+              },
+              {
+                "$ref": "#/$defs/Absent"
+              },
+              {
+                "$ref": "#/$defs/Uncertain"
+              }
+            ]
+          },
+          "title": "References",
+          "type": "array"
+        }
+      },
+      "required": [
+        "patient_name",
+        "encounter_id",
+        "hospital",
+        "continuation",
+        "type",
+        "admitted_on",
+        "discharged_on",
+        "references"
+      ],
+      "title": "Discharge",
+      "type": "object"
+    },
+    "Item": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadText",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadText"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Description"
+        },
+        "quantity": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadQuantity",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadQuantity"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Quantity"
+        },
+        "unit_price": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadMoney",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadMoney"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Unit Price"
+        },
+        "amount": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadMoney",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadMoney"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Amount"
+        }
+      },
+      "required": [
+        "description",
+        "quantity",
+        "unit_price",
+        "amount"
+      ],
+      "title": "Item",
+      "type": "object"
+    },
+    "Medicine": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadText",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadText"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Name"
+        },
+        "strength": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadText",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadText"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Strength"
+        },
+        "quantity": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadQuantity",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadQuantity"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Quantity"
+        }
+      },
+      "required": [
+        "name",
+        "strength",
+        "quantity"
+      ],
+      "title": "Medicine",
+      "type": "object"
+    },
+    "Page": {
+      "additionalProperties": false,
+      "properties": {
+        "page_id": {
+          "pattern": "\\S",
+          "title": "Page Id",
+          "type": "string"
+        },
+        "file_id": {
+          "pattern": "\\S",
+          "title": "File Id",
+          "type": "string"
+        },
+        "page_number": {
+          "minimum": 1,
+          "title": "Page Number",
+          "type": "integer"
+        },
+        "extraction": {
+          "discriminator": {
+            "mapping": {
+              "bill": "#/$defs/Bill",
+              "discharge_summary": "#/$defs/Discharge",
+              "prescription": "#/$defs/Prescription",
+              "report": "#/$defs/Report",
+              "unknown": "#/$defs/Unknown"
+            },
+            "propertyName": "type"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Bill"
+            },
+            {
+              "$ref": "#/$defs/Prescription"
+            },
+            {
+              "$ref": "#/$defs/Report"
+            },
+            {
+              "$ref": "#/$defs/Discharge"
+            },
+            {
+              "$ref": "#/$defs/Unknown"
+            }
+          ],
+          "title": "Extraction"
+        }
+      },
+      "required": [
+        "page_id",
+        "file_id",
+        "page_number",
+        "extraction"
+      ],
+      "title": "Page",
+      "type": "object"
+    },
+    "Prescription": {
+      "additionalProperties": false,
+      "properties": {
+        "patient_name": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadText",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadText"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Patient Name"
+        },
+        "encounter_id": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadText",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadText"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Encounter Id"
+        },
+        "hospital": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadText",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadText"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Hospital"
+        },
+        "continuation": {
+          "enum": [
+            "first",
+            "continued",
+            "unknown"
+          ],
+          "title": "Continuation",
+          "type": "string"
+        },
+        "type": {
+          "const": "prescription",
+          "title": "Type",
+          "type": "string"
+        },
+        "prescribed_on": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadDate",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadDate"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Prescribed On"
+        },
+        "prescriber": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadText",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadText"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Prescriber"
+        },
+        "medicines": {
+          "items": {
+            "$ref": "#/$defs/Medicine"
+          },
+          "title": "Medicines",
+          "type": "array"
+        }
+      },
+      "required": [
+        "patient_name",
+        "encounter_id",
+        "hospital",
+        "continuation",
+        "type",
+        "prescribed_on",
+        "prescriber",
+        "medicines"
+      ],
+      "title": "Prescription",
+      "type": "object"
+    },
+    "ReadDate": {
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "const": "read",
+          "title": "State",
+          "type": "string"
+        },
+        "raw": {
+          "pattern": "\\S",
+          "title": "Raw",
+          "type": "string"
+        },
+        "value": {
+          "format": "date",
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state",
+        "raw",
+        "value"
+      ],
+      "title": "ReadDate",
+      "type": "object"
+    },
+    "ReadMoney": {
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "const": "read",
+          "title": "State",
+          "type": "string"
+        },
+        "raw": {
+          "pattern": "\\S",
+          "title": "Raw",
+          "type": "string"
+        },
+        "value": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Value",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "state",
+        "raw",
+        "value"
+      ],
+      "title": "ReadMoney",
+      "type": "object"
+    },
+    "ReadQuantity": {
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "const": "read",
+          "title": "State",
+          "type": "string"
+        },
+        "raw": {
+          "pattern": "\\S",
+          "title": "Raw",
+          "type": "string"
+        },
+        "value": {
+          "pattern": "^[0-9]+(\\.[0-9]+)?$",
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state",
+        "raw",
+        "value"
+      ],
+      "title": "ReadQuantity",
+      "type": "object"
+    },
+    "ReadText": {
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "const": "read",
+          "title": "State",
+          "type": "string"
+        },
+        "raw": {
+          "pattern": "\\S",
+          "title": "Raw",
+          "type": "string"
+        },
+        "value": {
+          "pattern": "\\S",
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state",
+        "raw",
+        "value"
+      ],
+      "title": "ReadText",
+      "type": "object"
+    },
+    "Report": {
+      "additionalProperties": false,
+      "properties": {
+        "patient_name": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadText",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadText"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Patient Name"
+        },
+        "encounter_id": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadText",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadText"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Encounter Id"
+        },
+        "hospital": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadText",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadText"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Hospital"
+        },
+        "continuation": {
+          "enum": [
+            "first",
+            "continued",
+            "unknown"
+          ],
+          "title": "Continuation",
+          "type": "string"
+        },
+        "type": {
+          "const": "report",
+          "title": "Type",
+          "type": "string"
+        },
+        "report_id": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadText",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadText"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Report Id"
+        },
+        "test_name": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadText",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadText"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Test Name"
+        },
+        "collected_on": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadDate",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadDate"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Collected On"
+        },
+        "reported_on": {
+          "discriminator": {
+            "mapping": {
+              "absent": "#/$defs/Absent",
+              "ambiguous": "#/$defs/Uncertain",
+              "conflicting": "#/$defs/Uncertain",
+              "read": "#/$defs/ReadDate",
+              "unreadable": "#/$defs/Uncertain"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReadDate"
+            },
+            {
+              "$ref": "#/$defs/Absent"
+            },
+            {
+              "$ref": "#/$defs/Uncertain"
+            }
+          ],
+          "title": "Reported On"
+        }
+      },
+      "required": [
+        "patient_name",
+        "encounter_id",
+        "hospital",
+        "continuation",
+        "type",
+        "report_id",
+        "test_name",
+        "collected_on",
+        "reported_on"
+      ],
+      "title": "Report",
+      "type": "object"
+    },
+    "Uncertain": {
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "enum": [
+            "unreadable",
+            "ambiguous",
+            "conflicting"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "raw": {
+          "anyOf": [
+            {
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Raw"
+        },
+        "value": {
+          "title": "Value",
+          "type": "null"
+        }
+      },
+      "required": [
+        "state",
+        "raw",
+        "value"
+      ],
+      "title": "Uncertain",
+      "type": "object"
+    },
+    "Unknown": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "unknown",
+          "title": "Type",
+          "type": "string"
+        },
+        "reason": {
+          "enum": [
+            "unsupported",
+            "unreadable",
+            "uncertain"
+          ],
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "reason"
+      ],
+      "title": "Unknown",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "1.0",
+      "title": "Version",
+      "type": "string"
+    },
+    "claim_id": {
+      "pattern": "\\S",
+      "title": "Claim Id",
+      "type": "string"
+    },
+    "pages": {
+      "items": {
+        "$ref": "#/$defs/Page"
+      },
+      "minItems": 1,
+      "title": "Pages",
+      "type": "array"
+    }
+  },
+  "required": [
+    "version",
+    "claim_id",
+    "pages"
+  ],
+  "title": "Claim",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
