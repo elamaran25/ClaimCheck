@@ -117,7 +117,7 @@ function ratio(cells) {
   return cells ? cells.filter(c => c.hit).length + "/" + cells.length : "…"
 }
 function display() {
-  const { scans, results, name } = pages[current]
+  const { scans, results, name, vlm } = pages[current]
   const variant = $("#version").selectedIndex
   $("#bill").setAttribute("aria-pressed", current === 0)
   $("#receipt").setAttribute("aria-pressed", current === 1)
@@ -126,16 +126,23 @@ function display() {
   if (scans[variant]) $("#scan").src = scans[variant]
   $("#caption").textContent = name + " · " + versions[variant]
   $("#raw").textContent = results[variant]?.text ?? "Reading…"
-  $("#summary").textContent = versions.map((label, i) =>
-    label + " " + ratio(results[i]?.cells)).join("   /   ")
+  $("#ocrText").textContent = results[1]?.text ?? "Reading…"
+  $("#vlmText").textContent = vlm?.text ?? "No completed run"
+  $("#fingerprint").textContent = vlm ? vlm.model + " · " + vlm.ms + " ms · JPEG SHA-256 " + vlm.sha256 : ""
+  $("#summary").textContent = "Noisy JPEG · OCR " + ratio(results[1]?.cells) +
+    " · Qwen " + (vlm ? ratio(vlm.cells) : "pending")
   const body = $("tbody")
   body.replaceChildren()
   results[0]?.cells.forEach(({ key, expected }, i) => {
     const row = body.insertRow()
     row.insertCell().textContent = key
     row.insertCell().textContent = expected
-    for (const result of results) {
+    for (const result of [results[1], vlm, results[2], results[0]]) {
       const cell = row.insertCell()
+      if (!result) {
+        cell.textContent = "…"
+        continue
+      }
       const reading = result.cells[i]
       cell.textContent = reading.actual || "—"
       cell.className = reading.hit ? "pass" : "fail"
@@ -151,6 +158,32 @@ $("#zoom").onclick = () => {
 $("#bill").onclick = () => { current = 0; display() }
 $("#receipt").onclick = () => { current = 1; display() }
 $("#version").onchange = display
+$("#compare").onclick = async () => {
+  $("#compare").disabled = true
+  for (const page of pages) delete page.vlm
+  display()
+  try {
+    for (const [i, page] of pages.entries()) {
+      $("#vision").textContent = "Qwen is reading the noisy " + page.name.toLowerCase() + "…"
+      const bytes = Uint8Array.from(atob(page.scans[1].split(",")[1]), c => c.charCodeAt(0))
+      const jpeg = new Blob([bytes], { type: "image/jpeg" })
+      const response = await fetch("/vision", { method: "POST", body: jpeg })
+      if (!response.ok) throw Error("Check local Ollama and qwen3.5:0.8b")
+      const data = await response.json()
+      const digest = await crypto.subtle.digest("SHA-256", await jpeg.arrayBuffer())
+      const hash = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("")
+      if (hash !== data.sha256) throw Error("JPEG mismatch")
+      page.vlm = { ...data, cells: score(data.text, i === 0) }
+      display()
+    }
+    $("#vision").textContent = "Both noisy JPEGs · OCR " + ratio(pages.flatMap(p => p.results[1].cells)) +
+      " · Qwen " + ratio(pages.flatMap(p => p.vlm.cells))
+  } catch (error) {
+    $("#vision").textContent = "Incomplete · " + error.message
+  } finally {
+    $("#compare").disabled = false
+  }
+}
 display()
 
 async function run() {
@@ -169,7 +202,8 @@ async function run() {
         display()
       }
     }
-    $("#progress").textContent = "Both documents combined   ·   " + versions.map((label, j) =>
+    $("#compare").disabled = false
+    $("#progress").textContent = "OCR across both documents   ·   " + versions.map((label, j) =>
       label + " " + ratio(pages.flatMap(p => p.results[j].cells))).join("   ·   ")
   } finally {
     await worker.terminate()

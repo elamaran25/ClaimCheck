@@ -1,6 +1,7 @@
 import { createServer } from "node:http"
 import { readFile } from "node:fs/promises"
 import { cpus, totalmem } from "node:os"
+import { visionRoute } from "./vision.mjs"
 
 const assets = new Map([
   ["/hospital", "hospital.html"], ["/hospital.mjs", "hospital.mjs"], ["/sample.mjs", "sample.mjs"],
@@ -18,6 +19,8 @@ for (const variant of ["", "-simd", "-relaxedsimd"]) {
 }
 
 createServer(async (req, res) => {
+  if (req.url === "/vision" && req.headers.host === "127.0.0.1:4173")
+    return visionRoute(req, res)
   const path = assets.get(req.url)
   if (!path || req.method !== "GET" || req.headers.host !== "127.0.0.1:4173")
     return res.writeHead(404).end()

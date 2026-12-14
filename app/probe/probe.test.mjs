@@ -42,3 +42,40 @@ test("whole-page parser scores rows once and penalises decimal loss and ambiguit
   const bad = input.replace("2445.00", "244500") + "\nInvoice : BL-827415"
   assert.deepEqual(score(bad, true).filter(c => !c.hit).map(c => c.key), ["Invoice", "4 · Rate"])
 })
+
+import { transcribe } from "./vision.mjs"
+
+test("local vision request contains the original bytes and no fixture answers", async () => {
+  const jpeg = Buffer.from([255, 216, 5, 255, 217])
+  const result = await transcribe(jpeg, async (url, options) => {
+    assert.equal(url, "http://127.0.0.1:11434/api/chat")
+    const body = JSON.parse(options.body)
+    assert.equal(body.model, "qwen3.5:0.8b")
+    assert.equal(body.messages.length, 1)
+    assert.deepEqual(body.messages[0].images, [jpeg.toString("base64")])
+    for (const [, value] of [...bill, ...receipt]) assert.ok(!options.body.includes(value))
+    return Response.json({ done: true, model: body.model, message: { content: "Invoice: wrong" } })
+  })
+  assert.equal(result.text, "Invoice: wrong")
+  assert.equal(result.sha256.length, 64)
+  assert.equal(score(result.text, true).filter(c => c.hit).length, 0)
+})
+
+test("missing, truncated and failed model responses do not become scores", async () => {
+  for (const data of [{}, { done: true, model: "qwen3.5:0.8b", done_reason: "length", message: { content: "partial" } }])
+    await assert.rejects(transcribe(Buffer.from([255,216]), async () => Response.json(data)), /Incomplete/)
+  await assert.rejects(transcribe(Buffer.from([255,216]), async () => Response.error()), /unavailable/)
+  await assert.rejects(transcribe(Buffer.alloc(0)), /JPEG/)
+})
+
+import { visionRoute } from "./vision.mjs"
+
+test("vision endpoint rejects cross-origin, oversized and non-JPEG requests", async () => {
+  const headers = { origin: "http://127.0.0.1:4173", "content-type": "image/jpeg", "content-length": "100" }
+  for (const change of [{ origin: "https://example.org" }, { "content-type": "text/plain" }, { "content-length": "2000000" }]) {
+    let status
+    const res = { writeHead(code) { status = code; return this }, end() {} }
+    await visionRoute({ method: "POST", headers: { ...headers, ...change } }, res)
+    assert.equal(status, 400)
+  }
+})

@@ -57,3 +57,8 @@ dialog form { position: sticky; top: 0; height: 0; z-index: 1; text-align: right
   .hospital table { font-size: 12px }
   .hospital :is(td,th) { padding: 3px }
 }
+.compare { padding: 12px; background: #e6eefb; margin-bottom: 12px; border-radius: 10px }
+.compare button:disabled { opacity: .55; cursor: wait }
+.raw-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; padding-top: 16px }
+.raw-pair pre,#fingerprint { overflow-wrap: anywhere }
+@media(max-width:620px) { .raw-pair { grid-template-columns: 1fr } }

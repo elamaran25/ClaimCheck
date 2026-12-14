@@ -8,6 +8,10 @@
 <main class="hospital">
   <div class="bar"><h1>Hospital scan comparison</h1><button id="rerun">Run again ↻</button></div>
   <p role="status" id="progress">Preparing the same documents in clean and noisy versions…</p>
+  <div class="bar compare">
+    <button id="compare" disabled>Run Qwen3.5-0.8B</button>
+    <span id="vision" role="status">Local Ollama · noisy JPEGs only</span>
+  </div>
   <div class="bar">
     <div><button id="bill">Hospital bill</button> <button id="receipt">Receipt</button></div>
     <label>Preview <select id="version"><option>Clean</option><option selected>Noisy</option><option>Filtered</option></select></label>
@@ -17,12 +21,17 @@
       <img id="scan" alt="Generated document">
     </section>
     <section><h2>Exact field matches</h2><div id="summary"></div>
-      <table><thead><tr><th>Field</th><th>Printed</th><th>Clean</th><th>Noisy</th><th>Filtered</th></tr></thead>
+      <table><thead><tr><th>Field</th><th>Printed</th><th>Noisy OCR</th><th>Noisy Qwen</th><th>Filtered OCR</th><th>Clean OCR</th></tr></thead>
       <tbody></tbody></table>
     </section>
   </article>
+  <details><summary>Raw text comparison · noisy JPEG</summary>
+    <div class="raw-pair"><div><h3>Tesseract</h3><pre id="ocrText"></pre></div>
+      <div><h3>Qwen3.5-0.8B</h3><pre id="vlmText"></pre></div></div>
+    <p id="fingerprint"></p>
+  </details>
   <details><summary>Raw OCR for the displayed scan</summary><pre id="raw"></pre></details>
-  <p>Red cells need review. A dash means the parser could not isolate a value. The score includes OCR and parsing errors.</p>
+  <p>Red cells need review. A dash means the parser could not isolate a value. Both engines use the same parser. Preview changes only the image. Run again resets the comparison.</p>
   <a href="/">Back to the simple text check</a>
 </main>
 <dialog aria-label="Enlarged scan"><form method="dialog"><button>Close</button></form>
