@@ -33,3 +33,7 @@ Workflow approved. Exact checklist, device budgets, equivalence margin and porta
 - Freeze the [paired protocol](baseline.md) before predictions. Family resampling preserves layout correlation that independent page sampling would miss. A small reference deficit is tolerable only with downstream safeguards.
 - Limit missing-paper fixes to explicit evidence or a confirmed checklist. Insurer-wide assumptions risk false alarms. Require verification for ambiguous inventory.
 - Proceed with browser-local PDF text and worker OCR as a candidate fallback. The [probe](probe.md) establishes basic feasibility. Defer engine selection until validation and browser timing, as a server would introduce document transfer.
+
+## 2026-12-14 · Design · Visual comparison
+
+Show the OCR canvas and actual JPEG beside extracted text instead of reconstructing previews from labels. Crop whitespace by default and offer full pages for inspection.

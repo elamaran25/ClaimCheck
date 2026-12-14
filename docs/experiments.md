@@ -12,3 +12,4 @@
 | Run ID | Data version and split | Base model and revision | Settings and hardware | GPU hours | Metrics and report | Commit |
 |---|---|---|---|---|---|---|
 | D3-local | Ephemeral synthetic fixtures outside splits | English 4.0.0_best_int via @tesseract.js-data/eng 1.0.0 | PDF.js and Tesseract.js worker, Windows Ryzen 5 5600H | Unmetered, no training | [Exact text pass, 1261 ms total](probe.md) | bf568bc |
+| D3-visual | Fresh synthetic probe fixtures outside splits | English 4.0.0_best_int via @tesseract.js-data/eng 1.0.0 | D3-local desktop, visible previews | Unmetered | Both visual comparisons passed, 1288 ms then 672 ms. No accuracy estimate | 3bc48e7 |

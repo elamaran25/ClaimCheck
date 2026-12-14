@@ -141,3 +141,7 @@ Keep the shortlist small. Benchmark the selected parent and a larger frozen refe
 **Day 8** — screen candidates and record accept or reject reasons. If no qualifying material exists, use independently designed held-out fictional layouts and physical print-and-phone recaptures where feasible. Keep every recapture with its parent split. Seal evaluation examples and exclude their template families from tuning.
 
 **Day 25** — if real records later become available, require documented permission for private evaluation, redaction before receipt and review for hidden text, metadata, barcodes, faces and identifiers. Reject uncertain records. Keep approved files encrypted offline outside Git and cloud notebooks, annotate independently, restrict access and delete on the agreed date. Never train on or publish them. Report separate non-identifying aggregate findings only when permitted. Otherwise label the evidence synthetic-only and document the remaining generalisation gap.
+
+### Day 3 follow-up · 14 December 2026
+
+Completed [visual comparison](../app/probe/index.html). Select **Run again** for fresh synthetic samples, **Show full pages** for uncropped previews and **Technical results** for timing details.
