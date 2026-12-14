@@ -147,3 +147,5 @@ Keep the shortlist small. Benchmark the selected parent and a larger frozen refe
 Completed [visual comparison](../app/probe/index.html). Select **Run again** for fresh synthetic samples, **Show full pages** for uncropped previews and **Technical results** for timing details.
 
 Completed the [hospital scan stress test](probe.md) on 14 December. Keep the demo family outside evaluation. Check preprocessing on independent validation layouts during the browser comparison.
+
+Completed the [local quantised Qwen comparison](probe.md#d3-vision--local-comparison-procedure) on 14 December. Formal baseline, VLM browser export and latency gates remain open.

@@ -36,3 +36,25 @@ Original English [fictional values and labels](../app/probe/sample.mjs), install
 Tesseract.js English, single-block mode, full page. Count exact string matches after whitespace cleanup for each designated label and numbered row cell. Missing or ambiguous lines lose credit. Headers, stamps and footers unscored. This layout-specific parser also contributes errors. The filtered bill rate 2445.00 became 244500 despite correct totals. Verify uncertain fields against the original.
 
 Development demonstration only. Exclude this family from evaluation. Filtering was tried after inspecting noisy results. No held-out evidence, physical capture, mobile validation or change to the frozen scoring protocol.
+
+## D3-vision · local comparison procedure
+
+Use the same synthetic scans as D3-scans. With the approved [Qwen3.5-0.8B vision model](https://ollama.com/library/qwen3.5:0.8b) installed in Ollama, verify the local digest with `ollama list` and vision capability with `ollama show qwen3.5:0.8b`. The [publisher card](https://huggingface.co/Qwen/Qwen3.5-0.8B) and Ollama listing identify Apache-2.0. No weights are distributed here.
+
+Start the local server as above. On /hospital wait for Tesseract to finish, then select **Run Qwen3.5-0.8B**. Switch documents and expand **Raw text comparison** for unparsed readings, local request time and image hash. Run again clears the in-memory comparison. Use fictional samples only.
+
+The browser sends each original noisy JPEG sequentially to the loopback server, which checks the request origin and forwards the image with a fixed [plain text prompt and options](../app/probe/vision.mjs) to local Ollama. Compare SHA-256 of the request bytes with the browser source before scoring. The model gets no OCR, field answers, template positions or filtered scan. Inference engines can resize internally. Use the same [label and row parser](../app/probe/sample.mjs) on both outputs. No attempts to repair format or correct numbers. Missing and ambiguous fields lose credit. Failed requests are incomplete.
+
+This exploratory transcription check is separate from the v1 schema baseline. It does not test in-browser VLM execution, structured JSON, template generalisation or production latency.
+
+### Observed 14 December 2026
+
+Ollama 0.40.21, Q8_0 model ID `de63045f2975`, Windows laptop with GTX 1650. Server request times include local inference and first-use setup for the bill. Different document lengths and startup make these unsuitable for a warm versus cold estimate.
+
+| Synthetic page | Noisy OCR | Noisy Qwen | Filtered OCR | Qwen request | JPEG SHA-256 |
+|---|---|---|---|---|---|
+| Bill | 1/35 | 35/35 | 29/35 | 136077 ms | `fb51052b65c0ee632a8278d21e7da8c50772bdbaf9afda2e2c32b106a68507e1` |
+| Receipt | 0/10 | 9/10 | 4/10 | 4871 ms | `1e7c3120d6907a8a9b0de45b46be19d8f4e3222659bf07516f79214a831b74c5` |
+| Combined | 1/45 | 44/45 | 33/45 | | |
+
+Qwen preserved the laboratory rate decimal and both payment totals. Its receipt surname was Niveelle instead of Nivelle. This could generate a false identity warning, so verify against the source. The bill request alone exceeded the cold folder budget. Keep model selection open.

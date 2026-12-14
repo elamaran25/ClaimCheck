@@ -44,3 +44,9 @@
 - Chat `01a27569-0198-7a00-84d4-60def4aeb755`, `gpt-6.3-astra`, medium for scoped synthetic rendering and paired browser diagnostics.
 - Done when the itemised bill and linked receipt are visible and exact matches measured on clean and noisy pages. Node probe tests passed, including reconciliation and decimal loss. Browser repeat verified [scores](probe.md) and enlarged view. Filtered readings still need review.
 - Verified [54a597d](https://github.com/elamaran25/ClaimCheck/commit/54a597d98d8b2de002d183ace571ea5c458bd12d) on origin/main.
+
+## 2026-12-14 · Design · Local VLM comparison
+
+- Chat `01a27569-0198-7a00-84d4-60def4aeb755`, `gpt-6.3-astra`, medium for scoped integration, test design and browser verification.
+- Done when both noisy JPEGs have verified matching input hashes, real model responses and side-by-side scores. Entrant approved local download and inference. Node probe tests passed. Checked raw transcripts, surname error and [timings](probe.md) in the UI.
+- Verified [8aee717](https://github.com/elamaran25/ClaimCheck/commit/8aee71735d2a411cb0c01f47e31ae8a9357abdf4) on origin/main. No training, held-out evaluation or deployment.

@@ -41,3 +41,7 @@ Show the OCR canvas and actual JPEG beside extracted text instead of reconstruct
 ## 2026-12-14 · Design · Hospital scans
 
 Use paired raster images and whole-page OCR instead of native PDF text or known field crops to expose segmentation and decimal errors. Keep unfiltered results visible alongside exploratory filtering. A single synthetic layout cannot justify production defaults.
+
+## 2026-12-14 · Design · Local vision comparison
+
+Use local Ollama and the same label parser to isolate transcription differences without cloud inference or exposing the answer key. Keep filtered OCR separate because its inputs differ. A slow first request and an identity error warrant broader validation before engine selection.
