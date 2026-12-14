@@ -13,3 +13,4 @@
 |---|---|---|---|---|---|---|
 | D3-local | Ephemeral synthetic fixtures outside splits | English 4.0.0_best_int via @tesseract.js-data/eng 1.0.0 | PDF.js and Tesseract.js worker, Windows Ryzen 5 5600H | Unmetered, no training | [Exact text pass, 1261 ms total](probe.md) | bf568bc |
 | D3-visual | Fresh synthetic probe fixtures outside splits | English 4.0.0_best_int via @tesseract.js-data/eng 1.0.0 | D3-local desktop, visible previews | Unmetered | Both visual comparisons passed, 1288 ms then 672 ms. No accuracy estimate | 3bc48e7 |
+| D3-scans | Fixed synthetic development pair outside splits | English 4.0.0_best_int via @tesseract.js-data/eng 1.0.0 | Desktop browser PSM 6, seeded noise and local threshold | Unmetered | [Clean 45/45, noisy 1/45, filtered 33/45](probe.md) | 54a597d |

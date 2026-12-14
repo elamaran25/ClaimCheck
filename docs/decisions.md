@@ -37,3 +37,7 @@ Workflow approved. Exact checklist, device budgets, equivalence margin and porta
 ## 2026-12-14 · Design · Visual comparison
 
 Show the OCR canvas and actual JPEG beside extracted text instead of reconstructing previews from labels. Crop whitespace by default and offer full pages for inspection.
+
+## 2026-12-14 · Design · Hospital scans
+
+Use paired raster images and whole-page OCR instead of native PDF text or known field crops to expose segmentation and decimal errors. Keep unfiltered results visible alongside exploratory filtering. A single synthetic layout cannot justify production defaults.

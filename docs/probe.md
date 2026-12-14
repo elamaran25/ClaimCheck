@@ -20,3 +20,19 @@ Start conservatively with a proposed 1 MiB per file, 1200 × 1600 pixels per dec
 From the repository root with Node 24 and approved downloads, run `npm --prefix app/probe ci --ignore-scripts --omit=optional`, then `npm --prefix app/probe test` and `npm --prefix app/probe start`. Open http://127.0.0.1:4173/ and inspect the final status. Reload for new values. Stop the server with Ctrl+C.
 
 [Lockfile](../app/probe/package-lock.json) metadata lists PDF.js 6.5.438, Tesseract.js and core 7.0.0 as Apache-2.0 and the English package 1.0.0 as MIT. Use the [4.0.0_best_int data](https://github.com/naptha/tessdata) locally under the upstream Apache-2.0 terms. Verify exact provenance and notices again before redistribution. The PDF references a standard font by name with local substitution. Canvas uses installed Arial for bitmap output under [Windows font guidance](https://learn.microsoft.com/en-us/typography/fonts/font-faq). No font, model binary or fixture is committed.
+
+## D3-scans · fixture manifest and limitations
+
+Start the same local server and open http://127.0.0.1:4173/hospital. Run again repeats a fixed fictional pair. Use Preview to inspect the filtered scan or original, Enlarge to check digits and Raw OCR to diagnose parsing errors.
+
+| Development fixture | Noise seed | Clean PNG | Noisy JPEG | Filtered JPEG input converted to PNG |
+|---|---|---|---|---|
+| Inpatient bill | 314159 | 35/35 | 1/35 | 29/35 |
+| Payment receipt | 314160 | 10/10 | 0/10 | 4/10 |
+| Combined | Same pair | 45/45 | 1/45 | 33/45 |
+
+Original English [fictional values and labels](../app/probe/sample.mjs), installed Arial as above, browser-generated in memory only. [Renderer](../app/probe/hospital.mjs) applies rotation, blur, uneven illumination, fold shading, speckle and compression together. Filtering uses local brightness thresholds on the decoded JPEG. No ground truth enters filtering or OCR. Browser rasterisation can vary.
+
+Tesseract.js English, single-block mode, full page. Count exact string matches after whitespace cleanup for each designated label and numbered row cell. Missing or ambiguous lines lose credit. Headers, stamps and footers unscored. This layout-specific parser also contributes errors. The filtered bill rate 2445.00 became 244500 despite correct totals. Verify uncertain fields against the original.
+
+Development demonstration only. Exclude this family from evaluation. Filtering was tried after inspecting noisy results. No held-out evidence, physical capture, mobile validation or change to the frozen scoring protocol.

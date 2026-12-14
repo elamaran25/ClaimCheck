@@ -145,3 +145,5 @@ Keep the shortlist small. Benchmark the selected parent and a larger frozen refe
 ### Day 3 follow-up · 14 December 2026
 
 Completed [visual comparison](../app/probe/index.html). Select **Run again** for fresh synthetic samples, **Show full pages** for uncropped previews and **Technical results** for timing details.
+
+Completed the [hospital scan stress test](probe.md) on 14 December. Keep the demo family outside evaluation. Check preprocessing on independent validation layouts during the browser comparison.

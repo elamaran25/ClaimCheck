@@ -38,3 +38,9 @@
 - Chat `01a27569-0198-7a00-84d4-60def4aeb755`, `gpt-6.3-astra`, medium for a focused UI change and browser verification.
 - Done when both generated previews can be compared against the readings after a rerun. Node probe tests passed. Visually verified both sets of numbers in the desktop browser and exercised the full-page checkbox. Mobile layout untested.
 - Verified [3bc48e7](https://github.com/elamaran25/ClaimCheck/commit/3bc48e7b5caacf6f7251e5275229712ea2400a8d) on origin/main.
+
+## 2026-12-14 · Design · Hospital scan stress test
+
+- Chat `01a27569-0198-7a00-84d4-60def4aeb755`, `gpt-6.3-astra`, medium for scoped synthetic rendering and paired browser diagnostics.
+- Done when the itemised bill and linked receipt are visible and exact matches measured on clean and noisy pages. Node probe tests passed, including reconciliation and decimal loss. Browser repeat verified [scores](probe.md) and enlarged view. Filtered readings still need review.
+- Verified [54a597d](https://github.com/elamaran25/ClaimCheck/commit/54a597d98d8b2de002d183ace571ea5c458bd12d) on origin/main.
