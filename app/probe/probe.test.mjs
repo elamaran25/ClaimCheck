@@ -19,3 +19,26 @@ test("OCR check tolerates whitespace only", () => {
   for (const bad of ["", "Receipt 123455", "Receipt 1234567", "123456"])
     assert.throws(() => check(bad, expected))
 })
+
+import { bill, receipt, rows, totals, score } from "./sample.mjs"
+
+test("printed amounts reconcile in paise across both documents", () => {
+  const paise = value => Number(value.replace(".", ""))
+  const sum = rows.reduce((acc, [, qty, rate, amount]) => {
+    assert.equal(Number(qty) * paise(rate), paise(amount))
+    return acc + paise(amount)
+  }, 0)
+  assert.equal(sum, paise(totals[0][1]))
+  assert.equal(sum - paise(totals[1][1]), paise(totals[2][1]))
+  assert.equal(Object.fromEntries(receipt)["Amount paid"], totals[2][1])
+})
+
+test("whole-page parser scores rows once and penalises decimal loss and ambiguity", () => {
+  const fields = pairs => pairs.map(([key, value]) => key + " : " + value)
+  const input = [...fields(bill), ...rows.map((row, i) => [i+1, ...row].join(" ")), ...fields(totals)].join("\n")
+  assert.equal(score(input, true).filter(c => c.hit).length, 35)
+  assert.equal(score(fields(receipt).join("\n"), false).filter(c => c.hit).length, 10)
+  assert.equal(score("", false).filter(c => c.hit).length, 0)
+  const bad = input.replace("2445.00", "244500") + "\nInvoice : BL-827415"
+  assert.deepEqual(score(bad, true).filter(c => !c.hit).map(c => c.key), ["Invoice", "4 · Rate"])
+})

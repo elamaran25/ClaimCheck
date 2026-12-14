@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClaimCheck · Hospital scans</title>
+<link rel="stylesheet" href="/style.css">
+<header><strong>ClaimCheck</strong> / Day 3 · Synthetic documents</header>
+<main class="hospital">
+  <div class="bar"><h1>Hospital scan comparison</h1><button id="rerun">Run again ↻</button></div>
+  <p role="status" id="progress">Preparing the same documents in clean and noisy versions…</p>
+  <div class="bar">
+    <div><button id="bill">Hospital bill</button> <button id="receipt">Receipt</button></div>
+    <label>Preview <select id="version"><option>Clean</option><option selected>Noisy</option><option>Filtered</option></select></label>
+  </div>
+  <article>
+    <section><h2><span id="caption"></span><button id="zoom">Enlarge</button></h2>
+      <img id="scan" alt="Generated document">
+    </section>
+    <section><h2>Exact field matches</h2><div id="summary"></div>
+      <table><thead><tr><th>Field</th><th>Printed</th><th>Clean</th><th>Noisy</th><th>Filtered</th></tr></thead>
+      <tbody></tbody></table>
+    </section>
+  </article>
+  <details><summary>Raw OCR for the displayed scan</summary><pre id="raw"></pre></details>
+  <p>Red cells need review. A dash means the parser could not isolate a value. The score includes OCR and parsing errors.</p>
+  <a href="/">Back to the simple text check</a>
+</main>
+<dialog aria-label="Enlarged scan"><form method="dialog"><button>Close</button></form>
+  <img alt="Full size document scan">
+</dialog>
+<script src="/tesseract.min.js"></script>
+<script type="module" src="/hospital.mjs"></script>
+</html>

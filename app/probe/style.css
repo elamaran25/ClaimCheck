@@ -30,3 +30,30 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
   section + section { border: none; padding-top: 0 }
   button { font-size: 14px; padding: 9px }
 }
+.hospital { width: min(1380px,96%) }
+.hospital article { grid-template-columns: 48% 52%; margin-top: 14px }
+.hospital section { align-self: start; padding: 16px }
+.hospital img { transform: none; display: block; box-shadow: 0 2px 14px #13294224 }
+.hospital button[aria-pressed=false] { background: #e0e7f2; color: #183761 }
+.hospital table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px }
+.hospital :is(td,th) { padding: 6px; text-align: left; border-bottom: 1px solid #e1e6ee; overflow-wrap: anywhere }
+.hospital th { background: #eef3f9 }
+.hospital td.fail { background: #ffebe4; font-weight: bold }
+.hospital .bar { flex-wrap: wrap; gap: 8px }
+@media(max-width:900px) { .hospital article { grid-template-columns: 1fr } }
+.hospital select { font: inherit; padding: 6px; color: #192b43 }
+.hospital img[hidden] { display: none }
+dialog { padding: 0; border: 0; width: min(1100px,96vw) }
+dialog::backdrop { background: #132942aa }
+dialog img { transform: none; display: block }
+dialog form { position: sticky; top: 0; height: 0; z-index: 1; text-align: right }
+.hospital table { table-layout: fixed }
+@media(min-width:720px) {
+  .hospital article { grid-template-columns: 45% 55% }
+  .hospital section:first-child { position: sticky; top: 0 }
+}
+@media(max-width:1050px) {
+  .hospital section { padding: 8px }
+  .hospital table { font-size: 12px }
+  .hospital :is(td,th) { padding: 3px }
+}

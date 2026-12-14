@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises"
 import { cpus, totalmem } from "node:os"
 
 const assets = new Map([
+  ["/hospital", "hospital.html"], ["/hospital.mjs", "hospital.mjs"], ["/sample.mjs", "sample.mjs"],
   ["/style.css", "style.css"],
   ["/", "index.html"], ["/run.mjs", "run.mjs"], ["/fixtures.mjs", "fixtures.mjs"],
   ["/eng.traineddata.gz", "node_modules/@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz"],
