@@ -1,0 +1,10 @@
+{
+  "name": "claimcheck-probe",
+  "private": true,
+  "scripts": { "test": "node --test probe.test.mjs", "start": "node server.mjs" },
+  "dependencies": {
+    "@tesseract.js-data/eng": "1.0.0",
+    "pdfjs-dist": "6.5.438",
+    "tesseract.js": "7.0.0"
+  }
+}
