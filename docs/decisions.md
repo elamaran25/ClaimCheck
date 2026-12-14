@@ -27,3 +27,9 @@ Workflow approved. Exact checklist, device budgets, equivalence margin and porta
 - Initialise main and track origin after verifying no remote heads. Use narrow staging and reviewed pushes instead of automatic staging to minimise accidental inclusion of sensitive inputs.
 - Generate both schemas from strict Pydantic models instead of maintaining parallel definitions. Test generated files against imports to catch drift.
 - Keep source IDs outside model outputs and reject duplicate page locations. Preserve contradictory printed facts for deterministic comparison instead of rejecting the claim at ingestion.
+
+## 2026-12-14 · Design · Gate A approved
+
+- Freeze the [paired protocol](baseline.md) before predictions. Family resampling preserves layout correlation that independent page sampling would miss. A small reference deficit is tolerable only with downstream safeguards.
+- Limit missing-paper fixes to explicit evidence or a confirmed checklist. Insurer-wide assumptions risk false alarms. Require verification for ambiguous inventory.
+- Proceed with browser-local PDF text and worker OCR as a candidate fallback. The [probe](probe.md) establishes basic feasibility. Defer engine selection until validation and browser timing, as a server would introduce document transfer.

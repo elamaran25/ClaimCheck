@@ -25,3 +25,10 @@
 - **Task and done check** — Connect GitHub first. Verify matching branch hashes and exercise every page type, missing values, uncertainty, continuations, duplicate sources and generated schema consistency.
 - **Result** — Remote initially had no heads. Verified the planning push [adff431](https://github.com/elamaran25/ClaimCheck/commit/adff431b01d83e433ab678b330e9fbe4e2acf997) and contract push [02f999d](https://github.com/elamaran25/ClaimCheck/commit/02f999d5f7e532305b6f86c9a738fdcba1917416) against main.
 - **Verification** — Python unittest discovery passed all six [tests](../tests/test_contracts.py) after replacing unstable generic schema names with named types. Used the preinstalled runtime. Fresh installation, independent browser validation and model extraction remain untested.
+
+## 2026-12-14 · Design · Day 3
+
+- **Chat** — `01a27569-0198-7a00-84d4-60def4aeb755`. Thread metadata reports `gpt-6.3-astra`, medium effort. Scoped protocol decisions and executable feasibility checks suited medium effort.
+- **Done condition** — Freeze baseline, rules, evidence and timing. Verify contracts and fresh synthetic PDF and photo text on the laptop. Record Gate A approval and verify GitHub.
+- **Result** — Entrant approved local downloads and conditional sign-off. Gate A passed after Python unittest discovery, Node fixture and negative checks and [desktop verification](probe.md). Browser used a simulated photo. No physical capture, mobile check, trained model, accuracy benchmark or public deployment.
+- **Implementation** — Reviewed and pushed [protocol 0e38e9e](https://github.com/elamaran25/ClaimCheck/commit/0e38e9e586342735f3778ba5d918f5bc3a10a2c3) and [probe bf568bc](https://github.com/elamaran25/ClaimCheck/commit/bf568bcbdda9cb5425cbbd62da98c70e5081c3e9). Verified origin/main at the probe commit before this evidence update.

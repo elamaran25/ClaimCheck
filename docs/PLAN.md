@@ -1,6 +1,6 @@
 # ClaimCheck Dry Run · 30-day plan
 
-**Status** — Workflow approved 12 December 2026. Understand complete. Design in progress. Day 2 [contracts](contracts.md) implemented and tested early. Day 3 baseline protocol and browser probe remain open. Workshop on 12 December 2026 confirmed by the entrant. Screenshots specify one month from the workshop, so the expected deadline is 12 January 2027. Exact portal cutoff and timezone remain unverified. Count the workshop as day 1 and target submission on 10 January 2027, using IST for planning.
+**Status** — Workflow approved 12 December 2026. Understand complete. Design complete. Gate A passed 14 December under conditional approval after [contract](contracts.md) tests and the [desktop probe](probe.md). [Baseline protocol](baseline.md) frozen. Next up is seeded generation. Workshop on 12 December 2026 confirmed by the entrant. Screenshots specify one month from the workshop, so the expected deadline is 12 January 2027. Exact portal cutoff and timezone remain unverified. Count the workshop as day 1 and target submission on 10 January 2027, using IST for planning.
 
 **Project lifecycle** — Understand → Design → Generate → Evaluate → Train → Build → Deploy → Automate. The entrant authorised these engineering stages. The screenshots confirm the endpoints and stage count only. Link each stage to the task, decision, artefact and verification in the Evidence Pack.
 
@@ -68,6 +68,8 @@ Assign disjoint template families to splits before sampling claims. Keep all rel
 
 ## Evaluation contract
 
+The [frozen scoring and rule specification](baseline.md) governs the summary below.
+
 Before any gradient update, including the pilot, run the original pretrained checkpoint without ClaimCheck tuning. Repeat for any replacement parent. Save revision, prompt, processor, decoding, image budget, hardware, seed, split hashes, raw predictions and scorer version. Compare identical pages with the same routing, normalisation and rules. Score extraction with known page types as well as the end-to-end pipeline. Run rules on gold fields to isolate rule failures.
 
 | Metric | Counting rule |
@@ -79,15 +81,15 @@ Before any gradient update, including the pilot, run the original pretrained che
 
 Report routing errors, invalid JSON, abstentions and wrong page links alongside headline metrics. Use paired comparisons grouped by template family, with denominators and uncertainty. Report only outputs from repository scripts. No performance results exist yet.
 
-**Proposed day 17 rule** — require higher overall field accuracy than the parent, no lower planted-error recall, no higher clean-claim false-alarm rate, no regression on identity, dates or totals, and compliance with the day 3 latency budget. Treat ties, unstable gains across layouts or incomplete evidence as fallback. Before the full run, time representative short and dense pages including optimizer steps, evaluation and checkpoint overhead. Verify trainable counts and actual updates across all modules. Require projected runtime including recovery margin to fit remaining free quota and a tested resume path.
+**Day 17 rule** — require higher overall field accuracy than the parent, no lower planted-error recall, no higher clean-claim false-alarm rate, no regression on identity, dates or totals, and compliance with the day 3 latency budget. Treat ties, unstable gains across layouts or incomplete evidence as fallback. Before the full run, time representative short and dense pages including optimizer steps, evaluation and checkpoint overhead. Verify trainable counts and actual updates across all modules. Require projected runtime including recovery margin to fit remaining free quota and a tested resume path.
 
-**Hypothesis and release** — agree on a practical equivalence margin for field accuracy before seeing results. Compare with the larger frozen reference using the same scoring and fixed task prompts. Claim competitiveness only if the paired uncertainty interval excludes a deficit beyond that margin and downstream guardrails hold. Otherwise say inconclusive or report the deficit. Freeze candidates before a single locked evaluation of parent, challenger if eligible and reference. A failed held-out check stops model release. Do not retune against test results. Only propose HF publication after a confirmed held-out win over the parent, reproducible scripts, licence clearance, privacy review and a model card. Report real-style results separately without identifying examples.
+**Hypothesis and release** — use the approved two percentage point non-inferiority margin. Compare with the larger frozen reference using the same scoring and fixed task prompts. Claim competitiveness only if the paired uncertainty interval excludes a deficit beyond that margin and downstream guardrails hold. Otherwise say inconclusive or report the deficit. Freeze candidates before a single locked evaluation of parent, challenger if eligible and reference. A failed held-out check stops model release. Do not retune against test results. Only propose HF publication after a confirmed held-out win over the parent, reproducible scripts, licence clearance, privacy review and a model card. Report real-style results separately without identifying examples.
 
 ## Questions and risks for approval
 
 - Confirm the portal cutoff before submission. Move internal dates earlier if the portal closes sooner.
-- Which checklist applies, and which papers are conditional? Default to explicit references and a user-confirmed inventory. Never infer insurer requirements or flag a missing document when routing is uncertain.
-- What delay per typical folder is acceptable, and what difference versus the larger model counts as competitive? Freeze both choices by day 3.
+- Checklist frozen. Use explicit references and a user-confirmed inventory. Never infer insurer requirements or flag a missing document when routing is uncertain.
+- Five-page p95 budgets approved at 30 seconds warm and 60 seconds cold. Verify on desktop and mobile before release.
 - Confirm free GPU account access and available test devices. Assume no private evaluation data and no paid hosting.
 - GitHub had no existing branches. Track approved changes on main in small reviewed commits.
 
@@ -119,7 +121,7 @@ Keep the shortlist small. Benchmark the selected parent and a larger frozen refe
 
 ## Live application acceptance
 
-- **Day 3** — after download approval, test [PDF.js](https://mozilla.github.io/pdf.js/examples/) for native text and rasterisation, then [Tesseract.js](https://github.com/naptha/tesseract.js/) for scanned pages and photos in a worker. Self-host pinned OCR assets. Time first load and measure device memory. Set file, pixel, page and timeout caps based on the probe.
+- **Day 3** — [Desktop smoke test passed](probe.md) using [PDF.js](https://mozilla.github.io/pdf.js/examples/) for native text and rasterisation, then [Tesseract.js](https://github.com/naptha/tesseract.js/) for scanned pages and photos in a worker. Self-host pinned OCR assets. Time first load and measure device memory. Set file, pixel, page and timeout caps based on the probe.
 - **Days 9–17** — implement deterministic TypeScript rules shared by browser and offline scorer via schema fixtures. Validate OCR plus field parsers as an independent live fallback. Probe [Transformers.js/WebGPU](https://huggingface.co/docs/transformers.js/main/guides/webgpu) support for the selected VLM, including processor, export, quantisation, memory and browser compatibility. Rescore exported predictions. A training win alone does not qualify a browser engine. If VLM delivery fails, keep its results separate and label the running OCR engine accurately.
 - **Days 18–22** — process pages sequentially, show progress and cancellation, validate extracted JSON, and link each issue to the original page. Avoid analytics, persistent document storage and remote OCR. Inspect network traffic for document content and metadata. Clear worker memory, previews and object URLs on reset. Ask judges to use fictional files. Never reuse uploads for research.
 - **Day 24** — in fresh desktop and mobile sessions without a developer machine running, open the public URL. Supply a newly generated mixed claim, including a multipage PDF and phone image. Confirm the clean result, then change a printed total and omit a referenced report. Verify the changed result, both evidence links and inventory. Test unclear input, unsupported files, reset, cold-load latency and the non-WebGPU path. Require the agreed timing budget and no file transmission. Save a sanitised test report with engine and build ID. Cached predictions, local-only builds and prerecorded results fail this gate. Repeat before submission.
@@ -134,7 +136,7 @@ Keep the shortlist small. Benchmark the selected parent and a larger frozen refe
 | [ClinOCR-Bench](https://github.com/ClinOCR-Bench/ClinOCR-Bench) | Possible independent synthetic OCR stress test. Repository lists MIT. Verify data-specific rights, language, provenance, overlap and labels before any approved download. Keep separate from claim metrics. |
 | [PhysioNet MIMIC-IV-Note](https://physionet.org/content/mimic-iv-note/2.2/) | Exclude. Deidentified clinical text cannot evaluate Indian page layouts, photos or linked claim folders. |
 
-**Day 3** — define a source register with owner, licence, consent scope, geography, format, labels, permitted uses, retention and deletion. Consider blank forms or independently created fictional examples from willing practitioners only after permission. No outreach without approval. Do not scrape patient uploads or use employer material.
+**Day 3** — defined a [source register](baseline.md#source-register) with owner, licence, consent scope, geography, format, labels, permitted uses, retention and deletion. Consider blank forms or independently created fictional examples from willing practitioners only after permission. No outreach without approval. Do not scrape patient uploads or use employer material.
 
 **Day 8** — screen candidates and record accept or reject reasons. If no qualifying material exists, use independently designed held-out fictional layouts and physical print-and-phone recaptures where feasible. Keep every recapture with its parent split. Seal evaluation examples and exclude their template families from tuning.
 

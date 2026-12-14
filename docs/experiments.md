@@ -6,3 +6,9 @@
 |---|---|---|---|---|---|---|
 
 2026-12-12 · Design — Contract unit tests only. No dataset, training, inference, GPU run or benchmark metrics. See [evidence](evidence.md).
+
+## 2026-12-14 · Design
+
+| Run ID | Data version and split | Base model and revision | Settings and hardware | GPU hours | Metrics and report | Commit |
+|---|---|---|---|---|---|---|
+| D3-local | Ephemeral synthetic fixtures outside splits | English 4.0.0_best_int via @tesseract.js-data/eng 1.0.0 | PDF.js and Tesseract.js worker, Windows Ryzen 5 5600H | Unmetered, no training | [Exact text pass, 1261 ms total](probe.md) | bf568bc |
