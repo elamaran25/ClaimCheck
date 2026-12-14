@@ -1,7 +1,38 @@
 <!doctype html>
+<html lang="en">
 <meta charset="utf-8">
-<title>ClaimCheck local smoke test</title>
-<h1>ClaimCheck · synthetic text probe</h1>
-<pre id="result">Loading local assets…</pre>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClaimCheck · Extraction review</title>
+<link rel="stylesheet" href="/style.css">
+<header><strong>ClaimCheck</strong> / Day 3 · Synthetic documents</header>
+<main>
+  <div class="bar">
+    <h1>Extraction review</h1>
+    <button id="refresh">Run again ↻</button>
+  </div>
+  <p role="status" id="status">Loading local assets…</p>
+  <article>
+    <section>
+      <h2>Invoice <small>PDF</small></h2>
+      <div class="preview"><canvas id="pdf" width="1200" height="1600" aria-label="Rendered invoice page"></canvas></div>
+    </section>
+    <section>
+      <h3>PDF text</h3><output id="native">Waiting…</output>
+      <h3>Image OCR</h3><output id="raster">Waiting…</output>
+    </section>
+  </article>
+  <article>
+    <section>
+      <h2>Receipt <small>JPEG</small></h2>
+      <div class="preview"><img id="jpeg" alt="Simulated receipt photo" hidden></div>
+    </section>
+    <section>
+      <h3>Photo OCR</h3><output id="photo">Waiting…</output>
+    </section>
+  </article>
+  <label><input type="checkbox" id="full"> Show full pages</label>
+  <details><summary>Technical results</summary><pre id="result"></pre></details>
+</main>
 <script src="/tesseract.min.js"></script>
 <script type="module" src="/run.mjs"></script>
+</html>

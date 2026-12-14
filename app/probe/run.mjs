@@ -1,12 +1,29 @@
 import { invoice, check } from "./fixtures.mjs"
 
 const result = document.querySelector("#result")
+const banner = document.querySelector("#status")
+document.querySelector("#refresh").onclick = () => location.reload()
+const mismatches = []
+function record(id, text, expected) {
+  const output = document.getElementById(id)
+  output.textContent = text.trim() || "No text detected"
+  report[id] = text.trim()
+  try {
+    check(text, expected)
+  } catch {
+    output.className = "fail"
+    mismatches.push(id)
+  }
+}
 const report = { browser: navigator.userAgent, memoryGiB: navigator.deviceMemory }
 function show(status) {
+  banner.className = status === "PASS" ? "pass" : status.startsWith("FAIL") ? "fail" : ""
+  banner.textContent = status === "PASS" ? `✓ All three readings match · ${report.totalMs} ms` : status
   result.textContent = JSON.stringify({ status, ...report }, null, 2)
 }
 const now = () => Math.round(performance.now())
 const token = () => String(100000 + crypto.getRandomValues(new Uint32Array(1))[0] % 900000)
+const pdfCanvas = document.querySelector("#pdf")
 const canvas = document.createElement("canvas")
 canvas.width = 1200
 canvas.height = 1600
@@ -29,8 +46,8 @@ async function run() {
   task = pdf.getDocument({ data: await file.arrayBuffer(), useSystemFonts: true })
   const page = await (await task.promise).getPage(1)
   const text = (await page.getTextContent()).items.map(item => item.str).join("")
-  report.native = check(text, "Invoice " + code)
-  await page.render({ canvasContext: ctx, viewport: page.getViewport({ scale: 2 }) }).promise
+  record("native", text, "Invoice " + code)
+  await page.render({ canvasContext: pdfCanvas.getContext("2d"), viewport: page.getViewport({ scale: 2 }) }).promise
   report.pdfMs = now() - report.modulesMs
   show("Starting OCR")
   const start = now()
@@ -40,7 +57,7 @@ async function run() {
   })
   report.workerMs = now() - start
   const raster = now()
-  report.raster = check((await worker.recognize(canvas)).data.text, report.native)
+  record("raster", (await worker.recognize(pdfCanvas)).data.text, "Invoice " + code)
   report.rasterMs = now() - raster
 
   const label = "Receipt " + token()
@@ -56,11 +73,20 @@ async function run() {
   const jpeg = new File([await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.82))],
     "receipt.jpg", { type: "image/jpeg" })
   report.jpegBytes = jpeg.size
+  const image = document.querySelector("#jpeg")
+  image.src = URL.createObjectURL(jpeg)
+  try {
+    await image.decode()
+    image.hidden = false
+  } finally {
+    URL.revokeObjectURL(image.src)
+  }
   const photo = now()
-  report.photo = check((await worker.recognize(jpeg)).data.text, label)
+  record("photo", (await worker.recognize(jpeg)).data.text, label)
   report.photoMs = now() - photo
   report.totalMs = now()
-  show(report.totalMs < 60000 ? "PASS" : "FAIL timeout")
+  show(report.totalMs >= 60000 ? "FAIL timeout" :
+    mismatches.length ? "FAIL · Please verify " + mismatches.join(", ") : "PASS")
 }
 
 run().catch(error => show("FAIL " + error)).finally(() => {

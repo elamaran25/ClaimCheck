@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises"
 import { cpus, totalmem } from "node:os"
 
 const assets = new Map([
+  ["/style.css", "style.css"],
   ["/", "index.html"], ["/run.mjs", "run.mjs"], ["/fixtures.mjs", "fixtures.mjs"],
   ["/eng.traineddata.gz", "node_modules/@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz"],
 ])
@@ -22,7 +23,7 @@ createServer(async (req, res) => {
   try {
     const data = await readFile(new URL(path, import.meta.url))
     res.writeHead(200, {
-      "Content-Type": path.endsWith("js") ? "text/javascript" :
+      "Content-Type": path.endsWith("css") ? "text/css" : path.endsWith("js") ? "text/javascript" :
         path.endsWith("html") ? "text/html" : "application/octet-stream",
       "Cache-Control": "no-store",
       "Content-Security-Policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' blob: data:",

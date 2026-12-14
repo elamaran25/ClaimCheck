@@ -1,0 +1,32 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #f4f6fa; color: #192b43; font: 16px/1.45 "Segoe UI", sans-serif }
+header { background: #132942; color: #c1d0e2; padding: 16px 5%; font-size: 14px }
+strong { font-size: 19px; color: white; margin-right: 10px }
+main { width: min(960px,92%); margin: 28px auto }
+.bar,h2 { display: flex; align-items: center; justify-content: space-between }
+h1 { font-size: clamp(22px,4vw,32px); margin: 0; letter-spacing: -.04em }
+button { cursor: pointer; background: #1654ba; color: white; border: none; padding: 11px 16px; border-radius: 8px; font: inherit; white-space: nowrap }
+button:hover { background: #123e88 }
+p { margin: 8px 0 20px; font-weight: 600 }
+.pass { color: #08644b }
+.fail { color: #a12c27 }
+article { display: grid; grid-template-columns: 55% 45%; background: white; border: 1px solid #d8dfe8; border-radius: 14px; margin-bottom: 16px }
+section { padding: 20px 24px; min-width: 0; align-self: center }
+section + section { border-left: 1px solid #d8dfe8 }
+h2 { margin: 0 0 12px; font-size: 18px }
+small,h3 { color: #506582; text-transform: uppercase; font: 600 12px/1.5 "Segoe UI", sans-serif; letter-spacing: .09em; margin: 0 0 4px }
+output { display: block; overflow-wrap: anywhere; white-space: pre-wrap; font: 600 clamp(17px,2.3vw,23px)/1.4 Consolas, monospace }
+output + h3 { margin-top: 16px }
+.preview { overflow: hidden; aspect-ratio: 4; border: 1px solid #cdd5df; border-radius: 6px }
+canvas,img { width: 100%; transform: translateY(-9%) }
+main:has(#full:checked) .preview { aspect-ratio: 3/4 }
+main:has(#full:checked) :is(canvas,img) { transform: none }
+label,summary { cursor: pointer; color: #345272 }
+details { margin: 20px 0 }
+pre { white-space: pre-wrap; overflow-wrap: anywhere }
+@media(max-width:620px) {
+  article { grid-template-columns: 1fr }
+  section { padding: 14px }
+  section + section { border: none; padding-top: 0 }
+  button { font-size: 14px; padding: 9px }
+}

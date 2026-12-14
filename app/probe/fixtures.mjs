@@ -21,5 +21,5 @@ export function invoice(code) {
 
 export function check(text, expected) {
   if (text.trim().replace(/\s+/g, " ") !== expected) throw Error("Text mismatch: " + text)
-  return expected
+  return text.trim()
 }

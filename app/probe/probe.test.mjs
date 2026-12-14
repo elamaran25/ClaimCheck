@@ -15,7 +15,7 @@ test("fresh PDF carries the requested ID with valid cross references", async () 
 
 test("OCR check tolerates whitespace only", () => {
   const expected = "Receipt 123456"
-  assert.equal(check("Receipt  123456\n", expected), expected)
+  assert.equal(check("Receipt  123456\n", expected), "Receipt  123456")
   for (const bad of ["", "Receipt 123455", "Receipt 1234567", "123456"])
     assert.throws(() => check(bad, expected))
 })
