@@ -45,3 +45,7 @@ Use paired raster images and whole-page OCR instead of native PDF text or known 
 ## 2026-12-14 · Design · Local vision comparison
 
 Use local Ollama and the same label parser to isolate transcription differences without cloud inference or exposing the answer key. Keep filtered OCR separate because its inputs differ. A slow first request and an identity error warrant broader validation before engine selection.
+
+## 2026-12-15 · Generate · Development fixtures
+
+Reserve template lineages before sampling and derive claim facts from family, seed, case and repetition. Random page splits could leak related entities and layouts. Leave test families as placeholders until sealing. Keep edit expectations separate from page labels so later rules can be evaluated independently. Include isolated edits for diagnosis and the combined invoice and missing-report scenario for the planned demo. See the [data card](truth-dev.md).

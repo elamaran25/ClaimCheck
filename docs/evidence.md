@@ -50,3 +50,10 @@
 - Chat `01a27569-0198-7a00-84d4-60def4aeb755`, `gpt-6.3-astra`, medium for scoped integration, test design and browser verification.
 - Done when both noisy JPEGs have verified matching input hashes, real model responses and side-by-side scores. Entrant approved local download and inference. Node probe tests passed. Checked raw transcripts, surname error and [timings](probe.md) in the UI.
 - Verified [8aee717](https://github.com/elamaran25/ClaimCheck/commit/8aee71735d2a411cb0c01f47e31ae8a9357abdf4) on origin/main. No training, held-out evaluation or deployment.
+
+## 2026-12-15 · Generate · Days 4–5
+
+- Chat `01a27aa5-fd3b-7153-9f35-8a4f37eeb165`, `gpt-6.3-astra`, medium for a bounded generator with frozen rules and executable checks.
+- Done when the same seed reproduces truth and each alteration has a unique expected finding with exact evidence.
+- Verified [5295ca9](https://github.com/elamaran25/ClaimCheck/commit/5295ca91c9ccbb4e784844efc02900f5093a0141) on origin/main. All 9 tests passed with bundled Python and again after approved installation in the isolated environment. Regeneration matched the [manifest digest](truth-dev.md) and existing bytes for 84 claims.
+- Checked the mutation ledger independently on development fixtures. No test data generated, rendering, production rule evaluation or training. Generated outputs remain local.

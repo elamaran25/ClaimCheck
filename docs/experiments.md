@@ -15,3 +15,9 @@
 | D3-visual | Fresh synthetic probe fixtures outside splits | English 4.0.0_best_int via @tesseract.js-data/eng 1.0.0 | D3-local desktop, visible previews | Unmetered | Both visual comparisons passed, 1288 ms then 672 ms. No accuracy estimate | 3bc48e7 |
 | D3-scans | Fixed synthetic development pair outside splits | English 4.0.0_best_int via @tesseract.js-data/eng 1.0.0 | Desktop browser PSM 6, seeded noise and local threshold | Unmetered | [Clean 45/45, noisy 1/45, filtered 33/45](probe.md) | 54a597d |
 | D3-vision | D3-scans development pair | Ollama qwen3.5:0.8b Q8_0 de63045f2975 | GTX 1650, temperature 0, seed 314159, thinking off, 4096 context, 1024 output cap | Unmetered | [Noisy Qwen 44/45, noisy OCR 1/45, filtered OCR 33/45](probe.md) | 8aee717 |
+
+## 2026-12-15 · Generate
+
+| Run ID | Data version and split | Base model | Settings | GPU hours | Metrics and report | Commit |
+|---|---|---|---|---|---|---|
+| D45-rebuild | truth-dev-v1 train and validation | None | Python CPU, seed 20261215, default repeats | No GPU run | 84 claims, 9 tests passed, [manifest](truth-dev.md) and claim bytes reproduced. No accuracy measurement. | 5295ca9 |
