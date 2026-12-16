@@ -49,3 +49,7 @@ Use local Ollama and the same label parser to isolate transcription differences 
 ## 2026-12-15 · Generate · Development fixtures
 
 Reserve template lineages before sampling and derive claim facts from family, seed, case and repetition. Random page splits could leak related entities and layouts. Leave test families as placeholders until sealing. Keep edit expectations separate from page labels so later rules can be evaluated independently. Include isolated edits for diagnosis and the combined invoice and missing-report scenario for the planned demo. See the [data card](truth-dev.md).
+
+## 2026-12-16 · Generate · Day 6
+
+Use ReportLab with bundled Vera fonts for [development PDFs](print-dev.md). Direct drawing preserves the generator's explicit page breaks and gives precise field rectangles without depending on HTML print pagination or installed system fonts. The trade-off is fixed layouts sized for the current fixtures. Reject overflow. Use an opaque mark for unreadable totals to avoid leaving selectable text beneath an overlay. Treat that obvious cue separately from realistic photo degradation.

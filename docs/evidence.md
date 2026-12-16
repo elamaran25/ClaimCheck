@@ -57,3 +57,10 @@
 - Done when the same seed reproduces truth and each alteration has a unique expected finding with exact evidence.
 - Verified [5295ca9](https://github.com/elamaran25/ClaimCheck/commit/5295ca91c9ccbb4e784844efc02900f5093a0141) on origin/main. All 9 tests passed with bundled Python and again after approved installation in the isolated environment. Regeneration matched the [manifest digest](truth-dev.md) and existing bytes for 84 claims.
 - Checked the mutation ledger independently on development fixtures. No test data generated, rendering, production rule evaluation or training. Generated outputs remain local.
+
+## 2026-12-16 · Generate · Day 6
+
+- Chat `01a27fb1-7027-7020-8a21-83e563ed5cc9`, Astra 6.3, Medium (user confirmed) for bounded layout work and automated page checks.
+- Done when development layouts reproduce printed values and page links, including continued bills and obscured totals, with recorded licences and visual inspection.
+- Verified [f824713](https://github.com/elamaran25/ClaimCheck/commit/f824713547ee9917730145eacde05ce527630a31) on origin/main. All 12 tests passed after making the continuation heading assertion case-insensitive. Repeated default rendering matched all bytes. PDFium checked field regions and page identity across 332 pages. Reviewed Poppler previews of each family and document type, masks and continuation pages, including a browser comparison of invoices.
+- [Data card](print-dev.md) records the local digest and limitations. PDFs stayed local. No physical printing, phone simulation, held-out generation, OCR evaluation or training.

@@ -21,3 +21,9 @@
 | Run ID | Data version and split | Base model | Settings | GPU hours | Metrics and report | Commit |
 |---|---|---|---|---|---|---|
 | D45-rebuild | truth-dev-v1 train and validation | None | Python CPU, seed 20261215, default repeats | No GPU run | 84 claims, 9 tests passed, [manifest](truth-dev.md) and claim bytes reproduced. No accuracy measurement. | 5295ca9 |
+
+## 2026-12-16 · Generate
+
+| Run ID | Data version and split | Base model | Settings | GPU hours | Metrics and report | Commit |
+|---|---|---|---|---|---|---|
+| D6-print | print-dev-v1 train and validation | None | CPU, seed 20261215, default repeats, ReportLab 5.1.3 | No GPU run | 328 PDFs, 332 pages, 12 tests passed. [Rebuild](print-dev.md) matched existing bytes. No accuracy measurement. | f824713 |
