@@ -6,6 +6,8 @@ The application is under development. It cannot submit claims or predict approva
 
 ## Project records
 
+- [Reproduce the synthetic PDF dataset](docs/print-dev.md)
+
 - [Page and claim contracts](docs/contracts.md)
 
 - [Roadmap and acceptance gates](docs/PLAN.md)
