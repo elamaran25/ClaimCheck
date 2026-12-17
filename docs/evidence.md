@@ -64,3 +64,10 @@
 - Done when development layouts reproduce printed values and page links, including continued bills and obscured totals, with recorded licences and visual inspection.
 - Verified [f824713](https://github.com/elamaran25/ClaimCheck/commit/f824713547ee9917730145eacde05ce527630a31) on origin/main. All 12 tests passed after making the continuation heading assertion case-insensitive. Repeated default rendering matched all bytes. PDFium checked field regions and page identity across 332 pages. Reviewed Poppler previews of each family and document type, masks and continuation pages, including a browser comparison of invoices.
 - [Data card](print-dev.md) records the local digest and limitations. PDFs stayed local. No physical printing, phone simulation, held-out generation, OCR evaluation or training.
+
+## 2026-12-17 · Generate · Day 7
+
+- Chat `01a27fb1-7027-7020-8a21-83e563ed5cc9`, Astra 6.3, Medium (user confirmed) for bounded image transforms, geometry and label checks.
+- Done when reproducible camera variants retain source links and field coordinates, covered values become unreadable and local comparisons and tests are available.
+- Verified [3cbb454](https://github.com/elamaran25/ClaimCheck/commit/3cbb4547fd7c5a8b1b97fc5511ca2b85d3857ccd) on origin/main. All 16 tests passed. Regeneration matched existing bytes. Saved-file checks passed for all 1,328 views. Inspected invoice samples across families and levels, corrected a crease extending onto the background and reviewed the rebuilt sheet.
+- [Dataset card](photo-dev.md) covers review flags and limitations. No physical captures, exhaustive readability review, held-out generation, training or OCR evaluation. Generated assets stayed local.

@@ -27,3 +27,9 @@
 | Run ID | Data version and split | Base model | Settings | GPU hours | Metrics and report | Commit |
 |---|---|---|---|---|---|---|
 | D6-print | print-dev-v1 train and validation | None | CPU, seed 20261215, default repeats, ReportLab 5.1.3 | No GPU run | 328 PDFs, 332 pages, 12 tests passed. [Rebuild](print-dev.md) matched existing bytes. No accuracy measurement. | f824713 |
+
+## 2026-12-17 · Generate
+
+| Run ID | Data version and split | Base model | Settings | GPU hours | Metrics and report | Commit |
+|---|---|---|---|---|---|---|
+| D7-photo | photo-dev-v1 train and validation | None | CPU, seed 20261215, default repeats, paper-crease recipe | No GPU run | 332 source pages, 1,328 verified images. 16 tests passed. [Rebuild](photo-dev.md) matched existing bytes. No accuracy measurement. | 3cbb454 |

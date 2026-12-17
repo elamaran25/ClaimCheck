@@ -53,3 +53,7 @@ Reserve template lineages before sampling and derive claim facts from family, se
 ## 2026-12-16 · Generate · Day 6
 
 Use ReportLab with bundled Vera fonts for [development PDFs](print-dev.md). Direct drawing preserves the generator's explicit page breaks and gives precise field rectangles without depending on HTML print pagination or installed system fonts. The trade-off is fixed layouts sized for the current fixtures. Reject overflow. Use an opaque mark for unreadable totals to avoid leaving selectable text beneath an overlay. Treat that obvious cue separately from realistic photo degradation.
+
+## 2026-12-17 · Generate · Day 7
+
+Combine seeded camera effects into severity levels to keep comparison sets manageable. Store quadrilateral field locations because axis-aligned boxes lose orientation under perspective. Cover selected source pixels before interpolation and clear the corresponding label. The artificial mask makes this case testable. Flag camera labels for review because blur and lighting alone cannot establish which other fields a reader can recover.
