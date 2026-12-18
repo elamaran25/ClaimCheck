@@ -33,3 +33,9 @@
 | Run ID | Data version and split | Base model | Settings | GPU hours | Metrics and report | Commit |
 |---|---|---|---|---|---|---|
 | D7-photo | photo-dev-v1 train and validation | None | CPU, seed 20261215, default repeats, paper-crease recipe | No GPU run | 332 source pages, 1,328 verified images. 16 tests passed. [Rebuild](photo-dev.md) matched existing bytes. No accuracy measurement. | 3cbb454 |
+
+## 2026-12-18 · Generate · Day 8
+
+| Run ID | Data version and split | Base model | Settings | GPU hours | Metrics and report | Commit |
+|---|---|---|---|---|---|---|
+| D8-audit | truth, print and photo-dev-v1 train and validation | None | CPU, seed 20261215, default repeats, DCT distance limit 12 | No GPU run | [Audit](audit-dev.md) verified 332 pages and 1,328 views. Closest cross-split distance 34. All 20 tests passed. | e2e7f0b |

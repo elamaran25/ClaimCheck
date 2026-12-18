@@ -57,3 +57,7 @@ Use ReportLab with bundled Vera fonts for [development PDFs](print-dev.md). Dire
 ## 2026-12-17 · Generate · Day 7
 
 Combine seeded camera effects into severity levels to keep comparison sets manageable. Store quadrilateral field locations because axis-aligned boxes lose orientation under perspective. Cover selected source pixels before interpolation and clear the corresponding label. The artificial mask makes this case testable. Flag camera labels for review because blur and lighting alone cannot establish which other fields a reader can recover.
+
+## 2026-12-18 · Generate · Day 8
+
+Retain unchanged pages in paired claim inventories so missing-paper checks see the complete folder. Block exact copies outside pairs and flag cross-split perceptual matches. Use the [audit threshold](audit-dev.md) for review. Automatically deleting similar pages could erase a changed amount on the same form. Keep camera views excluded pending individual review.

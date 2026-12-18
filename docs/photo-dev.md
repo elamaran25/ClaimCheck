@@ -30,6 +30,6 @@ Only image pixels are model inputs. Each JSON sidecar is a candidate Page label.
 
 ## Verification and limitations
 
-The checker verifies completeness, source links, hashes, JPEG dimensions, projected field corners, mask interiors and labels. It cannot determine human readability. The fold is a lighting effect, and deliberate rectangular masks are artificial cues. This set contains simulated camera views only. Duplicate and leakage audits are separate Day 8 work.
+The checker verifies completeness, source links, hashes, JPEG dimensions, projected field corners, mask interiors and labels. It cannot determine human readability. The fold is a lighting effect, and deliberate rectangular masks are artificial cues. This set contains simulated camera views only. See the [Day 8 audit](audit-dev.md) for duplicate screening and readability limits.
 
 In addition to the [print dependencies](print-dev.md), NumPy lists BSD-3-Clause, 0BSD, MIT, Zlib and CC0-1.0. The headless OpenCV wheel lists MIT packaging and Apache-2.0 for OpenCV. Retain applicable bundled third-party notices if redistributing dependencies. See the installed package notices and [version pins](../requirements.txt).

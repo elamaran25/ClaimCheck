@@ -71,3 +71,9 @@
 - Done when reproducible camera variants retain source links and field coordinates, covered values become unreadable and local comparisons and tests are available.
 - Verified [3cbb454](https://github.com/elamaran25/ClaimCheck/commit/3cbb4547fd7c5a8b1b97fc5511ca2b85d3857ccd) on origin/main. All 16 tests passed. Regeneration matched existing bytes. Saved-file checks passed for all 1,328 views. Inspected invoice samples across families and levels, corrected a crease extending onto the background and reviewed the rebuilt sheet.
 - [Dataset card](photo-dev.md) covers review flags and limitations. No physical captures, exhaustive readability review, held-out generation, training or OCR evaluation. Generated assets stayed local.
+
+## 2026-12-18 · Generate · Day 8
+
+- Chat `01a28a32-bb72-7342-a469-3ba0c5370f5d`, gpt-6.3-astra, Medium (thread metadata) for cross-checking deterministic lineage, duplicate fixtures and visual samples.
+- Done when planted leaks and duplicates fail checks, train and validation samples and rights are reviewed, and coverage and readiness are recorded.
+- Verified [e2e7f0b](https://github.com/elamaran25/ClaimCheck/commit/e2e7f0b875bf74233edb5b7f01c10a72671a0612) on origin/main. All 20 tests passed. [Audit](audit-dev.md) found no cross-split matches under the documented checks. Readability review was sampled. Training remains on hold. No reserved content accessed.

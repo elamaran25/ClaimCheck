@@ -10,4 +10,4 @@ Each record points to a v1 claim. Only page extractions are model targets. Keep 
 
 The independent edit ledger in `expected` gives rule, target, page IDs and extraction-relative paths with zero-based array indexes. Identity groups cite all readings. The line-sum case changes one charge and its rate together. The combined case changes the printed total and omits the referenced report. Missing-paper evidence lists only remaining pages. Count `please_verify` separately from fixes. The unreadable total simulates obscured evidence before rendering.
 
-The tests independently check these fixtures. Production rule evaluation, printed alignment, duplicate audits and sealing remain later work.
+The tests independently check these fixtures. See [printed alignment](print-dev.md) and the [development audit](audit-dev.md). Production rule evaluation and sealing remain open.
