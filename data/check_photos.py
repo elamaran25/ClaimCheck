@@ -9,6 +9,7 @@ import cv2
 import numpy as np
 
 from data import generate, photo, render
+from ml.contracts import Page
 
 
 def check_view(directory, record, source, link):
@@ -52,11 +53,13 @@ def check_view(directory, record, source, link):
             raise ValueError("Mask contains bright pixels")
     elif key is not None:
         raise ValueError("Unexpected mask")
+    Page.model_validate_json(label)
     if json.loads(label) != target:
         raise ValueError("Incorrect page label")
+    return image
 
 
-def verify(directory):
+def verify(directory, on_view=None):
     raw = (directory / "manifest.json").read_bytes()
     manifest = json.loads(raw)
     args = manifest["seed"], manifest["repeats"]
@@ -83,7 +86,9 @@ def verify(directory):
                 or record["page_number"] != source["page_number"]
                 or record["pdf_sha256"] != doc["sha256"]):
             raise ValueError("Source mismatch")
-        check_view(directory, record, source, link)
+        image = check_view(directory, record, source, link)
+        if on_view is not None:
+            on_view(record, source, image)
         totals[record["split"], level] += 1
     if pending:
         raise ValueError("Missing views")

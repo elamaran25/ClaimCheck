@@ -74,6 +74,16 @@ class Photos(unittest.TestCase):
             photo.save(root / record["label"], labels)
             args = root, record, self.source, {"fields": self.fields}
             check_photos.check_view(*args)
+            record["review_required"] = False
+            with self.assertRaisesRegex(ValueError, "review state"):
+                check_photos.check_view(*args)
+            record["review_required"] = True
+            original = generate.encode(self.source)
+            (root / record["label"]).write_bytes(original)
+            with self.assertRaisesRegex(ValueError, "Incorrect page label"):
+                check_photos.check_view(root, dict(record, label_sha256=photo.digest(original)),
+                                        self.source, {"fields": self.fields})
+            (root / record["label"]).write_bytes(labels)
             record["fields"]["patient_name"][0][0] += 10
             with self.assertRaisesRegex(ValueError, "projection"):
                 check_photos.check_view(*args)
