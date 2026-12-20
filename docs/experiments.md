@@ -39,3 +39,9 @@
 | Run ID | Data version and split | Base model | Settings | GPU hours | Metrics and report | Commit |
 |---|---|---|---|---|---|---|
 | D8-audit | truth, print and photo-dev-v1 train and validation | None | CPU, seed 20261215, default repeats, DCT distance limit 12 | No GPU run | [Audit](audit-dev.md) verified 332 pages and 1,328 views. Closest cross-split distance 34. All 20 tests passed. | e2e7f0b |
+
+## 2026-12-20 · Evaluate · Day 9
+
+| Run ID | Data version and split | Base model | Settings | GPU hours | Metrics and report | Commit |
+|---|---|---|---|---|---|---|
+| D9-oracle | truth-dev-v1 and print-dev-v1 train and validation | None | CPU, seed 20261215, default repeats, native PDF text and gold JSON | No GPU run | [Per split](evaluation-dev.md) 166/166 routes, 1,832/1,832 gold fields, 20/20 fixes, 0/22 clean false alarms. No model scores. | edad2a7 |

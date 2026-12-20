@@ -61,3 +61,7 @@ Combine seeded camera effects into severity levels to keep comparison sets manag
 ## 2026-12-18 · Generate · Day 8
 
 Retain unchanged pages in paired claim inventories so missing-paper checks see the complete folder. Block exact copies outside pairs and flag cross-split perceptual matches. Use the [audit threshold](audit-dev.md) for review. Automatically deleting similar pages could erase a changed amount on the same form. Keep camera views excluded pending individual review.
+
+## 2026-12-20 · Evaluate · Day 9
+
+Evaluate heading routing separately from gold-field rules so a route failure cannot hide a rule defect. Support the joined hospital and heading line observed on Cedar. Require explicit inventory and arithmetic confirmations instead of assuming completeness from extracted rows. Limit missing-report decisions to explicit synthetic report IDs because a free-text test name can refer to multiple documents. Keep the [frozen counting protocol](baseline.md).

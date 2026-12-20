@@ -77,3 +77,9 @@
 - Chat `01a28a32-bb72-7342-a469-3ba0c5370f5d`, gpt-6.3-astra, Medium (thread metadata) for cross-checking deterministic lineage, duplicate fixtures and visual samples.
 - Done when planted leaks and duplicates fail checks, train and validation samples and rights are reviewed, and coverage and readiness are recorded.
 - Verified [e2e7f0b](https://github.com/elamaran25/ClaimCheck/commit/e2e7f0b875bf74233edb5b7f01c10a72671a0612) on origin/main. All 20 tests passed. [Audit](audit-dev.md) found no cross-split matches under the documented checks. Readability review was sampled. Training remains on hold. No reserved content accessed.
+
+## 2026-12-20 · Evaluate · Day 9
+
+- Chat `01a28a32-bb72-7342-a469-3ba0c5370f5d`, gpt-6.3-astra, Medium (thread metadata) for deterministic rule design, ledger checks and scoring edge cases.
+- Done when native headings route correctly, the oracle recovers all findings and exact evidence without extras, and invalid outputs and abstentions retain their denominators.
+- Verified [edad2a7](https://github.com/elamaran25/ClaimCheck/commit/edad2a7d99d8374753d98dc4590968eb24bc49ec) on origin/main. All 31 tests passed. [Development results](evaluation-dev.md) show 20/20 fixes and 0/22 clean false alarms per split. No reserved content, model downloads, model inference or training.
