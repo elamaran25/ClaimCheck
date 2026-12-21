@@ -7,10 +7,15 @@ from unittest.mock import patch
 from data.generate import encode, pair
 from data.seal import eligible, freeze
 from ml import parent
-from ml.replay import replay
+from ml.replay import diagnose, replay
 
 
 class Parent(unittest.TestCase):
+    def test_shape_diagnostic(self):
+        self.assertEqual(diagnose('{"patient_name":"Demo"}'), "plain patient_name string")
+        self.assertEqual(diagnose('{"patient_name":{}}'), "other object")
+        self.assertEqual(diagnose('{"x":0,"x":1}'), "parse failure or repeated key")
+
     def test_replay_rejects_another_parent(self):
         with TemporaryDirectory() as folder, patch.object(parent, "OUT", Path(folder)):
             freeze(parent.OUT / "settings.json", encode(dict(seal=parent.SEAL_HASH, revision="other")))

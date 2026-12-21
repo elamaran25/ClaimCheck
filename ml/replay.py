@@ -1,10 +1,25 @@
 """Verify and re-score a completed local run without loading model weights."""
 from math import ceil
+from collections import Counter
 import json
 from pathlib import Path
 
 from data.generate import encode
 from ml import parent
+from ml.scoring import unique_keys
+
+
+def diagnose(raw):
+    """Describe output shape only. Never transform or rescore a prediction."""
+    try:
+        obj = json.loads(raw, object_pairs_hook=unique_keys)
+    except ValueError:
+        return "parse failure or repeated key"
+    if not isinstance(obj, dict):
+        return "non-object"
+    if isinstance(obj.get("patient_name"), str):
+        return "plain patient_name string"
+    return "other object"
 
 
 def replay():
@@ -38,6 +53,8 @@ def replay():
     print("Settings", run_id, "report", parent.digest(report))
     print("Device", config["device"], "CUDA", config["cuda"], "Python", config["python"])
     print("Unique requests", len(jobs), "batches", len(timings), "seconds", sum(timings))
+    print("Batch wall hours", sum(timings) / 3600)
+    print("Unique output shapes", Counter(diagnose(row["raw"]) for row in answers.values()))
     print("Batch seconds", {q: sorted(timings)[ceil(q * len(timings)) - 1] for q in (.5, .95)})
     for mode, counts in scores.items():
         print(mode, {k: v for k, v in counts.items()
