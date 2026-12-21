@@ -65,3 +65,7 @@ Retain unchanged pages in paired claim inventories so missing-paper checks see t
 ## 2026-12-20 · Evaluate · Day 9
 
 Evaluate heading routing separately from gold-field rules so a route failure cannot hide a rule defect. Support the joined hospital and heading line observed on Cedar. Require explicit inventory and arithmetic confirmations instead of assuming completeness from extracted rows. Limit missing-report decisions to explicit synthetic report IDs because a free-text test name can refer to multiple documents. Keep the [frozen counting protocol](baseline.md).
+
+## 2026-12-21 · Evaluate · Day 10
+
+Freeze [clean development rasters](clean-v1.md) and keep flagged camera views excluded. Preserve paired claims and reuse identical image and type requests to avoid redundant generation. Report shared batch timing separately from interactive latency. Use the original publisher checkpoint instead of the quantised probe. Preserve [strict failures](parent-v1.md) without post hoc conversion or retries. A family reservation alone cannot attest to independent test custody. Keep Gate B open.

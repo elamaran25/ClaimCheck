@@ -83,3 +83,9 @@
 - Chat `01a28a32-bb72-7342-a469-3ba0c5370f5d`, gpt-6.3-astra, Medium (thread metadata) for deterministic rule design, ledger checks and scoring edge cases.
 - Done when native headings route correctly, the oracle recovers all findings and exact evidence without extras, and invalid outputs and abstentions retain their denominators.
 - Verified [edad2a7](https://github.com/elamaran25/ClaimCheck/commit/edad2a7d99d8374753d98dc4590968eb24bc49ec) on origin/main. All 31 tests passed. [Development results](evaluation-dev.md) show 20/20 fixes and 0/22 clean false alarms per split. No reserved content, model downloads, model inference or training.
+
+## 2026-12-21 · Evaluate · Day 10
+
+- Chat `01a28a32-bb72-7342-a469-3ba0c5370f5d`, gpt-6.3-astra, Medium (thread metadata) for data integrity, offline inference and strict replay.
+- Done when eligible splits reproduce, the independent test seal is confirmed and untouched parent outputs, timings and scores are saved. Partial completion. Reserved family placeholders were excluded. Actual test custody remains unverified.
+- Verified [038cee2](https://github.com/elamaran25/ClaimCheck/commit/038cee21e1218728804691c0ac5318e6d0559690) and [78274be](https://github.com/elamaran25/ClaimCheck/commit/78274bed1feb77b159482451ba43dcceaf36c309) on origin/main. Rebuild, audit, oracle and 36 tests passed. [Parent validation](parent-v1.md) replay matched the saved report. All 166 pages failed contract validation. No test access or training.
