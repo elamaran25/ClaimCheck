@@ -57,3 +57,13 @@
 | Run ID | Data version and split | Base model | Settings | GPU hours | Metrics and report | Commit |
 |---|---|---|---|---|---|---|
 | D10-diagnose | clean-v1 validation and holdout-v1 custody | Saved Qwen3.5-0.8B outputs | CPU replay, original settings, offline seal | No GPU run | [Diagnostics](holdout-v1.md) 97 plain patient names and 11 header-only outputs among 108. Receipt verified. No test scores. | 92e9fb6 |
+
+## 2026-12-23 · Evaluate · Day 11 planning
+
+No run. Day 11 comparison planned against clean-v1 and the archived parent. No new measurements or GPU use.
+
+## 2026-12-23 · Evaluate · Day 11 execution
+
+| Run ID | Data version and split | Base model | Settings | GPU hours | Metrics and report | Commit |
+|---|---|---|---|---|---|---|
+| D11-ocr | clean-v1 train and validation | Tesseract.js English vs saved Qwen3.5-0.8B | Local Chrome, narrow-rule removal, PSM 6, native and gold routing | No model GPU run | [Replay](browser-v1.md) 90.39% field accuracy, 20/20 fixes and 27.27% false alarms. 4B unavailable. | 16c9ad4 |

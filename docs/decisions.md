@@ -73,3 +73,11 @@ Freeze [clean development rasters](clean-v1.md) and keep flagged camera views ex
 ## 2026-12-23 · Evaluate · Day 10 follow-up
 
 Use a user-held offline passphrase and encrypted synthetic archive instead of a plaintext folder, committed key or placeholder reservation. Keep the seed and sampled layouts inside the archive. Use a pinned receipt for routine checks. Treat Gate B as a data and baseline milestone only. Preserve strict validation failures and diagnose saved outputs without retries or conversion. See [limits and custody](holdout-v1.md).
+
+## 2026-12-23 · Evaluate · Day 11 planning
+
+Plan browser OCR first with the same native routes and strict scoring. Keep a revised parent prompt separate because changing it would require a new baseline. Record the larger reference as inconclusive if unavailable locally.
+
+## 2026-12-23 · Evaluate · Day 11 execution
+
+Keep Qwen3.5-0.8B as the parent. Choose narrow-rule removal from train results. Keep browser OCR as a review candidate because missed invoice rows and identifier errors caused false fixes. Defer the larger reference because its original weights exceed available GPU memory and the checkpoint is absent from checked locations. See [comparison](browser-v1.md).

@@ -95,3 +95,14 @@
 - Chat `01a28a32-bb72-7342-a469-3ba0c5370f5d`, gpt-6.3-astra, Medium (thread metadata) for offline custody, separation checks and read-only validation diagnostics.
 - Done when the original report replays unchanged, failures are quantified and a user-controlled encrypted archive and receipt verify without displaying held-out content.
 - Verified [92e9fb6](https://github.com/elamaran25/ClaimCheck/commit/92e9fb6d43801a3fcf6d9dca8f73778fac0a92ca) on origin/main. All 40 tests passed. [Seal and diagnostics](holdout-v1.md) complete. The baseline and development digests matched. No new inference, training or held-out scoring. External backup and final evaluation remain unverified.
+
+## 2026-12-23 · Evaluate · Day 11 planning
+
+- Chat `01a28a32-bb72-7342-a469-3ba0c5370f5d`, gpt-6.3-astra, Medium (thread metadata) for comparison design and scope review.
+- Reviewed [Day 11 plan](day11-plan.md) against the frozen protocol at `467f82f`. Planning only. No run, holdout access or publication.
+
+## 2026-12-23 · Evaluate · Day 11 execution
+
+- Chat `01a28a32-bb72-7342-a469-3ba0c5370f5d`, gpt-6.3-astra, Medium (thread metadata) for browser integration, paired scoring and false alarm review.
+- Done when the browser report replays, failures are reviewed, reference availability and parent choice are recorded and the original baseline remains intact.
+- Verified [16c9ad4](https://github.com/elamaran25/ClaimCheck/commit/16c9ad4b2e0156bf5ae3f40cd69e7de6a0808747) on origin/main. Passed 44 Python and 10 Node tests. [Browser validation](browser-v1.md) replayed with 1,656/1,832 field hits and 6/22 clean false alarms. Parent replay unchanged. No 4B inference, training or holdout access.
