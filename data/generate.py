@@ -111,6 +111,11 @@ def pair(seed, family, case, index):
     if registry(FAMILIES).get(family) not in ("train", "validation") or case not in CASES:
         raise ValueError("Expected a development family and known case")
     key = token(VERSION, seed, family, case, index)
+    return _make_pair(key, family, case)
+
+
+def _make_pair(key, family, case):
+    """Shared synthetic edits. Callers separately own seed and split selection."""
     pages = folder(key, family, case == "continuation")
     clean = source_claim(token(key, "clean"), pages)
     if case == "continuation":
