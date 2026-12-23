@@ -27,4 +27,4 @@ python -m unittest discover -s tests -v
 
 Rebuilding compares existing bytes and rejects a conflict. The ignored `runs/clean-v1/` directory contains both split files and the manifest. The parent runner verifies the pinned manifest, validation split and referenced image bytes before inference. A changed dataset needs a new version and new baseline.
 
-**Scope of the seal.** The digests detect changes. They do not provide access control. The development generator declares reserved family names only. Test records are excluded, never opened by the runner and never scored. Independent custody and sealing of actual held-out layouts and labels remain unverified. This snapshot alone cannot pass Gate B.
+**Scope of the seal.** The digests detect changes. They do not provide access control. The development generator declares reserved family names only. Test records are excluded, never opened by the runner and never scored. The separate [offline seal](holdout-v1.md) was verified on 23 December.

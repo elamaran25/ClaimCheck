@@ -1,6 +1,6 @@
 # Untouched parent validation · 21 December 2026
 
-**Gate B remains open.** The [clean development splits](clean-v1.md) are frozen and the local baseline is complete. The repository has reserved family placeholders. An independent held-out content seal could not be verified. No test content was accessed or created. No training, cloud compute or paid service was used.
+**Gate B was open on 21 December.** See the [23 December seal and diagnosis](holdout-v1.md). The [clean development splits](clean-v1.md) are frozen and the local baseline is complete. The repository has reserved family placeholders. An independent held-out content seal could not be verified. No test content was accessed or created. No training, cloud compute or paid service was used.
 
 ## Outcome
 

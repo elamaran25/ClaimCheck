@@ -69,3 +69,7 @@ Evaluate heading routing separately from gold-field rules so a route failure can
 ## 2026-12-21 · Evaluate · Day 10
 
 Freeze [clean development rasters](clean-v1.md) and keep flagged camera views excluded. Preserve paired claims and reuse identical image and type requests to avoid redundant generation. Report shared batch timing separately from interactive latency. Use the original publisher checkpoint instead of the quantised probe. Preserve [strict failures](parent-v1.md) without post hoc conversion or retries. A family reservation alone cannot attest to independent test custody. Keep Gate B open.
+
+## 2026-12-23 · Evaluate · Day 10 follow-up
+
+Use a user-held offline passphrase and encrypted synthetic archive instead of a plaintext folder, committed key or placeholder reservation. Keep the seed and sampled layouts inside the archive. Use a pinned receipt for routine checks. Treat Gate B as a data and baseline milestone only. Preserve strict validation failures and diagnose saved outputs without retries or conversion. See [limits and custody](holdout-v1.md).

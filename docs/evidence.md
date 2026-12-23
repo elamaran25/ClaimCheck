@@ -89,3 +89,9 @@
 - Chat `01a28a32-bb72-7342-a469-3ba0c5370f5d`, gpt-6.3-astra, Medium (thread metadata) for data integrity, offline inference and strict replay.
 - Done when eligible splits reproduce, the independent test seal is confirmed and untouched parent outputs, timings and scores are saved. Partial completion. Reserved family placeholders were excluded. Actual test custody remains unverified.
 - Verified [038cee2](https://github.com/elamaran25/ClaimCheck/commit/038cee21e1218728804691c0ac5318e6d0559690) and [78274be](https://github.com/elamaran25/ClaimCheck/commit/78274bed1feb77b159482451ba43dcceaf36c309) on origin/main. Rebuild, audit, oracle and 36 tests passed. [Parent validation](parent-v1.md) replay matched the saved report. All 166 pages failed contract validation. No test access or training.
+
+## 2026-12-23 · Evaluate · Day 10 follow-up
+
+- Chat `01a28a32-bb72-7342-a469-3ba0c5370f5d`, gpt-6.3-astra, Medium (thread metadata) for offline custody, separation checks and read-only validation diagnostics.
+- Done when the original report replays unchanged, failures are quantified and a user-controlled encrypted archive and receipt verify without displaying held-out content.
+- Verified [92e9fb6](https://github.com/elamaran25/ClaimCheck/commit/92e9fb6d43801a3fcf6d9dca8f73778fac0a92ca) on origin/main. All 40 tests passed. [Seal and diagnostics](holdout-v1.md) complete. The baseline and development digests matched. No new inference, training or held-out scoring. External backup and final evaluation remain unverified.
