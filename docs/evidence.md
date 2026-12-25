@@ -106,3 +106,19 @@
 - Chat `01a28a32-bb72-7342-a469-3ba0c5370f5d`, gpt-6.3-astra, Medium (thread metadata) for browser integration, paired scoring and false alarm review.
 - Done when the browser report replays, failures are reviewed, reference availability and parent choice are recorded and the original baseline remains intact.
 - Verified [16c9ad4](https://github.com/elamaran25/ClaimCheck/commit/16c9ad4b2e0156bf5ae3f40cd69e7de6a0808747) on origin/main. Passed 44 Python and 10 Node tests. [Browser validation](browser-v1.md) replayed with 1,656/1,832 field hits and 6/22 clean false alarms. Parent replay unchanged. No 4B inference, training or holdout access.
+
+## 2026-12-23 · Train · Day 12 planning only
+
+- Chat `01a28a32-bb72-7342-a469-3ba0c5370f5d`, gpt-6.3-astra, Medium (thread metadata) for checkpoint accounting, resource limits and pilot design.
+- [Planning assessment](day12-plan.md) against `af0832a`. Local full AdamW pilot on hold. Original settings and report hashes matched. No test access, updates or new commit.
+
+## 2026-12-25 · Day 12 · Offline preflight
+
+- Chat `01a28a32-bb72-7342-a469-3ba0c5370f5d`, gpt-6.3-astra, Medium (thread metadata) for architecture and training sequence preflight.
+- [Results](day12-plan.md) at base `af0832a`. Meta parameter shapes matched. Compact targets round-tripped. Baseline settings and report digests matched. No held-out access or publication.
+
+## 2026-12-25 · Evaluate · Day 12 OCR fallback
+
+- Chat `01a28a32-bb72-7342-a469-3ba0c5370f5d`, gpt-6.3-astra, Medium (thread metadata) for conservative OCR checks, paired replay and regression analysis.
+- Done when dropped rows and ambiguous IDs have tests, the new comparison replays separately and previous reports remain unchanged. Adoption requires fewer false alarms without lost recall.
+- Verified [1fd5f35](https://github.com/elamaran25/ClaimCheck/commit/1fd5f35117eb4074479ac1a2927ea54328de4868) on origin/main. All 49 Python and 12 Node tests passed. [Comparison](fallback-v2.md) eliminated observed clean false alarms but missed a planted subtotal. Adoption deferred. Parent and Day 11 reports replayed unchanged. No holdout access or training.

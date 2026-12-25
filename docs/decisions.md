@@ -81,3 +81,15 @@ Plan browser OCR first with the same native routes and strict scoring. Keep a re
 ## 2026-12-23 · Evaluate · Day 11 execution
 
 Keep Qwen3.5-0.8B as the parent. Choose narrow-rule removal from train results. Keep browser OCR as a review candidate because missed invoice rows and identifier errors caused false fixes. Defer the larger reference because its original weights exceed available GPU memory and the checkpoint is absent from checked locations. See [comparison](browser-v1.md).
+
+## 2026-12-23 · Train · Day 12 planning only
+
+Hold the standard local full-model AdamW pilot. Persistent state exceeds local VRAM even under the optimistic half-state assumption. Free host memory also rules out straightforward FP32 optimizer offload at inspection. Keep a separately approved larger-memory pilot and train-only OCR safeguards as alternatives. See [Day 12 plan](day12-plan.md).
+
+## 2026-12-25 · Day 12 · Offline preflight
+
+Retain the original resolution and token cap for future pilot planning. Every compact train target fits. Reduced sequence length would not address the persistent optimizer memory limit.
+
+## 2026-12-25 · Evaluate · Day 12 OCR fallback
+
+Keep [fallback v2](fallback-v2.md) experimental. Use uncertain row counts to withhold subtotal fixes and leave total arithmetic independent. Preserve disagreement evidence for human verification. The guard routed every Indigo invoice to review and cost one genuine fix. Do not replace the frozen browser comparison or tune the detector against validation.

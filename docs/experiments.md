@@ -67,3 +67,19 @@ No run. Day 11 comparison planned against clean-v1 and the archived parent. No n
 | Run ID | Data version and split | Base model | Settings | GPU hours | Metrics and report | Commit |
 |---|---|---|---|---|---|---|
 | D11-ocr | clean-v1 train and validation | Tesseract.js English vs saved Qwen3.5-0.8B | Local Chrome, narrow-rule removal, PSM 6, native and gold routing | No model GPU run | [Replay](browser-v1.md) 90.39% field accuracy, 20/20 fixes and 27.27% false alarms. 4B unavailable. | 16c9ad4 |
+
+## 2026-12-23 · Train · Day 12 planning only
+
+No pilot run. Header-based estimate only for the untouched Qwen3.5-0.8B checkpoint. No GPU training hours, measured peaks or step timings. See [memory assumptions](day12-plan.md).
+
+## 2026-12-25 · Day 12 · Offline preflight
+
+| Run ID | Data version and split | Base model | Settings | GPU hours | Metrics and report | Commit |
+|---|---|---|---|---|---|---|
+| D12-preflight | clean-v1 train only | Qwen3.5-0.8B config and processor | CPU, meta tensors, frozen prompts and image size | No GPU run | 852,985,920 unique parameters. 108 distinct images. Longest answer including EOS 578 tokens. [Planning results](day12-plan.md) | Local at af0832a |
+
+## 2026-12-25 · Evaluate · Day 12 OCR fallback
+
+| Run ID | Data version and split | Base model | Settings | GPU hours | Metrics and report | Commit |
+|---|---|---|---|---|---|---|
+| D12-ocr | clean-v1 train and validation | Archived Tesseract.js English | Node reparse, pixel row count, verification rules, paired replay | No GPU run | [Report](fallback-v2.md) 1,674/1,832 fields, 19/20 fixes, 0/22 false alarms. 31 verification prompts. | 1fd5f35 |
