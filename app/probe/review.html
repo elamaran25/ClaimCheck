@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClaimCheck · Local review</title>
+<link rel="stylesheet" href="/review.css">
+<main>
+<header>ClaimCheck   /   Synthetic review</header>
+<h1>Check a claim</h1>
+<label>Local fixture <select id="choice"></select></label>
+<button id="start">Review</button> <button id="stop">Cancel and reset</button>
+<p role="status" id="status">Loading fixtures…</p>
+<section><div id="result"></div><img id="page" alt="Selected source page" hidden></section>
+</main>
+<script src="/tesseract.min.js"></script><script type="module" src="/review.mjs"></script>
+</html>
