@@ -122,3 +122,15 @@
 - Chat `01a28a32-bb72-7342-a469-3ba0c5370f5d`, gpt-6.3-astra, Medium (thread metadata) for conservative OCR checks, paired replay and regression analysis.
 - Done when dropped rows and ambiguous IDs have tests, the new comparison replays separately and previous reports remain unchanged. Adoption requires fewer false alarms without lost recall.
 - Verified [1fd5f35](https://github.com/elamaran25/ClaimCheck/commit/1fd5f35117eb4074479ac1a2927ea54328de4868) on origin/main. All 49 Python and 12 Node tests passed. [Comparison](fallback-v2.md) eliminated observed clean false alarms but missed a planted subtotal. Adoption deferred. Parent and Day 11 reports replayed unchanged. No holdout access or training.
+
+## 2026-12-25 · Evaluate · Day 13 planning
+
+- Chat `01a28a32-bb72-7342-a469-3ba0c5370f5d`, gpt-6.3-astra, Medium (thread metadata) for row evidence design and regression criteria.
+- Done when the [plan](day13-plan.md) defines training-only practice, a frozen comparison and explicit recall and false-alarm checks.
+- Plan written against `add0b52`. No implementation commit, experiment or holdout access.
+
+## 2026-12-26 · Evaluate · Day 13 invoice rows
+
+- Chat `01a28a32-bb72-7342-a469-3ba0c5370f5d`, gpt-6.3-astra, Medium (thread metadata) for detector design, regression analysis and paired evaluation.
+- Done when the exact missed subtotal returns without false alarms, unsupported fixes or unrelated changes, and prior reports replay unchanged.
+- Verified [15ea9db](https://github.com/elamaran25/ClaimCheck/commit/15ea9db5a26125d0fea84fd210b94956ae734090) on origin/main. All 53 Python and 16 Node tests passed. [Validation](rows-v3.md) recovered 20/20 fixes with 0/22 false alarms and 18 prompts. Parent and all OCR reports replayed unchanged. Holdout sealed. No training, cloud or paid services.

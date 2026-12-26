@@ -93,3 +93,11 @@ Retain the original resolution and token cap for future pilot planning. Every co
 ## 2026-12-25 · Evaluate · Day 12 OCR fallback
 
 Keep [fallback v2](fallback-v2.md) experimental. Use uncertain row counts to withhold subtotal fixes and leave total arithmetic independent. Preserve disagreement evidence for human verification. The guard routed every Indigo invoice to review and cost one genuine fix. Do not replace the frozen browser comparison or tune the detector against validation.
+
+## 2026-12-25 · Evaluate · Day 13 planning
+
+Plan to infer columns from printed headers and check each parsed row against image evidence. Fixed coordinates over-deferred on one family. Loosening the count threshold could hide dropped rows. Keep uncertain subtotals under review and [compare separately](day13-plan.md) before integration.
+
+## 2026-12-26 · Evaluate · Day 13 invoice rows
+
+Advance the [row detector](rows-v3.md) to integration testing. Evidence for individual rows restored the missing subtotal while retaining review for incomplete invoices. Relaxing the old count threshold would leave compensating omissions and duplicates unchecked. Keep deployment pending browser tests and evidence beyond reused clean validation families.

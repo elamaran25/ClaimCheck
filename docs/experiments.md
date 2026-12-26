@@ -83,3 +83,13 @@ No pilot run. Header-based estimate only for the untouched Qwen3.5-0.8B checkpoi
 | Run ID | Data version and split | Base model | Settings | GPU hours | Metrics and report | Commit |
 |---|---|---|---|---|---|---|
 | D12-ocr | clean-v1 train and validation | Archived Tesseract.js English | Node reparse, pixel row count, verification rules, paired replay | No GPU run | [Report](fallback-v2.md) 1,674/1,832 fields, 19/20 fixes, 0/22 false alarms. 31 verification prompts. | 1fd5f35 |
+
+## 2026-12-25 · Evaluate · Day 13 planning
+
+[Day 13 plan](day13-plan.md) only. No run ID, GPU use or new metrics. D12-ocr remains unchanged.
+
+## 2026-12-26 · Evaluate · Day 13 invoice rows
+
+| Run ID | Data version and split | Base model | Settings | GPU hours | Metrics and report | Commit |
+|---|---|---|---|---|---|---|
+| D13-rows | clean-v1 train and validation | Tesseract.js English | Offline Chrome PSM 6 word boxes, archived text, ink bands, paired replay | No GPU run | [Report](rows-v3.md) 1,674/1,832 fields, 20/20 fixes, 0/22 false alarms, 18 prompts. | 15ea9db |
