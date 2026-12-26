@@ -101,3 +101,11 @@ Plan to infer columns from printed headers and check each parsed row against ima
 ## 2026-12-26 · Evaluate · Day 13 invoice rows
 
 Advance the [row detector](rows-v3.md) to integration testing. Evidence for individual rows restored the missing subtotal while retaining review for incomplete invoices. Relaxing the old count threshold would leave compensating omissions and duplicates unchecked. Keep deployment pending browser tests and evidence beyond reused clean validation families.
+
+## 2026-12-26 · Evaluate · Day 14 planning
+
+Separate archived browser replay, fresh recognition with a fixed route and live routing to isolate differences from [Day 13](rows-v3.md). Use flagged training camera views for unscored stress tests only. Their clean labels may no longer describe visible evidence. Keep [formal timing](baseline.md) separate from probe measurements.
+
+## 2026-12-26 · Evaluate · Day 14 browser fallback
+
+Advance the [browser fallback](browser-v4.md) to mixed-file testing. Reuse OCR for identical pixels while retaining the original page identity for every claim. An early practice join lost these distinctions. Live heading routing retained every clean result, so the viewer can operate without a saved route. Keep the timing gate open until mixed folders are measured. Do not score flagged camera views.

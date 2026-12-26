@@ -134,3 +134,15 @@
 - Chat `01a28a32-bb72-7342-a469-3ba0c5370f5d`, gpt-6.3-astra, Medium (thread metadata) for detector design, regression analysis and paired evaluation.
 - Done when the exact missed subtotal returns without false alarms, unsupported fixes or unrelated changes, and prior reports replay unchanged.
 - Verified [15ea9db](https://github.com/elamaran25/ClaimCheck/commit/15ea9db5a26125d0fea84fd210b94956ae734090) on origin/main. All 53 Python and 16 Node tests passed. [Validation](rows-v3.md) recovered 20/20 fixes with 0/22 false alarms and 18 prompts. Parent and all OCR reports replayed unchanged. Holdout sealed. No training, cloud or paid services.
+
+## 2026-12-26 · Evaluate · Day 14 planning
+
+- Chat `01a28a32-bb72-7342-a469-3ba0c5370f5d`, gpt-6.3-astra, Medium (thread metadata) for browser parity, robustness and evaluation boundaries.
+- Done when [Day 14](day14-plan.md) defines replay, live routing, failure cases and measurable acceptance criteria.
+- Plan written against `cedfd9e`. No implementation commit, experiment or holdout access.
+
+## 2026-12-26 · Evaluate · Day 14 browser fallback
+
+- Chat `01a28a32-bb72-7342-a469-3ba0c5370f5d`, gpt-6.3-astra, Medium (thread metadata) for cross-runtime comparison, source integrity and browser robustness.
+- Done when replay matches Day 13, fresh routes retain the clean results, safety fixtures pass and earlier reports reproduce unchanged.
+- Verified [e11902c](https://github.com/elamaran25/ClaimCheck/commit/e11902ce98e6e96e2221d7a1b6ca4fef93cbc833) on origin/main. All 57 Python and 21 Node tests passed. Interactive smoke passed. [Browser comparison](browser-v4.md) retained 20/20 fixes, 0/22 false alarms and 18 prompts. Parent and all OCR reports replayed unchanged. Holdout sealed. No training, cloud or paid services.
